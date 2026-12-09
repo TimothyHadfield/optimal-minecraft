@@ -1,7 +1,7 @@
 # Optimal Minecraft (Farms + Horses): progress
 
 ## START HERE
-Last updated 2026-11-24. Read `CLAUDE.md` first (file map, traps), then this file, then `chat.md`, then `docs/farms-catalogue.md` for the ianxofour sources.
+Last updated 2026-12-09 (route rush). Read `CLAUDE.md` first (file map, traps), then this file, then `chat.md`, then `docs/farms-catalogue.md` for the ianxofour sources.
 
 ## Goal right now
 Tim's Minecraft site: main page → **Farms** (`farms/`: record of farms, tricks, villager trades, CHART of the core farms) and **Horses** (`horses/`). ROUTE tab live 2026-11-24. Open: Tim's pick on the suggested farm swaps (enderman XP, creeper/gunpowder, merge turtle egg, cut wither rose) — not built. An "expanded" chart (all farms + tricks) is planned later (Tim: "then we can make an expanded version later").
@@ -21,6 +21,7 @@ Tim's Minecraft site: main page → **Farms** (`farms/`: record of farms, tricks
 | CHART | Core farms only, all prereq links between them (rating 2–5, red→green, 5 thicker), milestone bands, hover/tap preview, 1×/2×/3× icon rule within same-icon groups. 2026-11-24 chartfit: laptop shape (column only as wide as its widest box, gaps 76 in a band / 96 across a milestone, 7 rows, build-order `rank` left→right in a band). CHART_STATS with 214 (2026-11-24, phone-view desktop 1440): 18 nodes, 25 lines, **1 crossing** (tree→wood line crosses turtle egg→wither skel), 0 box hits, 0 bends, 3 order swaps, boxes 59 px |
 | ROUTE tab (2026-11-24, fc0cb9c) | Tim: "make an "optimal route" with exact instructions on what to do in order ... Really consider what you're going to have after each thing and if that is sufficient". `farms/route.json` (49 steps: Start / Deep mining / Nether & fortress / End dragon; 38 open a farm or trick; green HAVE lines) + `farms/route.js`; BACK returns to route at same scroll. Changes vs Tim's core order: bartering after End cities (needs shulker boxes), sand duper before shulker farm, plus support steps (sheep, pumpkin, oak, villagers, librarians, branch mining, obsidian by hand, cleric pearls, bamboo, furnace array, desert sand, fortress, blazes, zombie cure, stronghold, dragon, gateway, End cities, snow golem, sculk sensor, ominous bottles, AFK fishing, magma by hand). Tab padding narrowed under 480 px (5 tabs overflowed). Verified WebKit 393 + 1440: 0 errors, every link resolves. Gaps: no magma farm (8,640 magma by hand), step 41 uses amethyst icon |
 | ROUTE rework (2026-11-25, f4b53bf) | Tim's notes: village = base (no boating), hay feeds cows, no early wool/pumpkins (sell iron for emeralds), no oak farm (2x2 spruce), bone meal source for tree farm, glass from librarians, name tags craftable. 49→46 steps: End trip earlier (right after gold farm + pearls), zombie cure before cleric pearls, tree farm after wither skel (bones), snow golem before obsidian farm, auto pumpkin farm before bartering, glass bought (~200 then 2,400), sand duper/desert/AFK fishing/sheep/pumpkin/oak/boat cut. Groups now flow across laptop columns (even). Conflicts with plan.json ranks (not changed): cow before wheat, dragon before tree/bartering/wither skel, tree after wither skel, bartering after obsidian. plan.json prereq note "mason sells the quartz" is wrong (masons don't sell quartz items) — not fixed yet |
+| ROUTE rush (2026-12-09) | Tim: rush big farms + automate-first/do-once (words in Standing instructions). Plan with wiki facts + verdicts: `docs/route-rush-plan.md`. 46→48 steps: smiths levelled to master before any diamonds (branch mining and enchanting table cut; cleric sells redstone/lapis; books + anvil), auto cow farm 205 replaces the pen (Java breeding needs a player: semi-auto), villager crop farm 203 replaces hand wheat, golden **carrots** = default food (golden apples only for cures), brewing step, auto pumpkins + wither skeleton farm moved before the End, obsidian farm right after the dragon, one shulker in a boat → shulker farm (no shell raids). Fixed plan.json 202 note ("a cleric sells the redstone"). New icons: anvil, magma_cream, smithing_table, blast_furnace. Ranks in plan.json NOT changed (route still differs from Tim's chart order) |
 | Fonts | Inter (text) + Pixelify Sans (headings/tabs) |
 | Tests | No suite. 2026-11-24 late: python check that all 83 farms + 51 tricks resolve to an existing non-SVG picture; phone-view WebKit 393 px tricks list + 1440 farms: 0 failed requests, 0 broken images. Live 2e3ed28 |
 
@@ -37,6 +38,7 @@ None.
 - (2026-11-24) "change the minecraft farm images so that 0 farms or tasks have images that are built by you and instead are all actual screenshots of the farm". Done.
 - (2026-11-24) "do you think there are big improvements ... Maybe replace one farm with another, or add something ... Don't change anything yet just talk to me." Answered (see Decisions); awaiting his pick.
 - (2026-11-24) "rename the repository to just optimal minecraft"; "a main page, a farm page, and a horse page ... you don't see any "horse" and "farm" bars at the top".
+- (2026-12-09) "I'm thinking about the idea of rushing something specific that's potentially big because it gives such a huge advantage if you do. This might be rushing a gold farm to have golden apples your default food, obsidian farm, etc. I'm also thinking about certain steps or tasks that should never be completed, or only completed like once and then you build a farm. ... single shulker ... never pening cows ... automatic wheet farm early, building iron farm and never actually mineing iron, getting maxed villigers before ever mineing diamond ... Rushing the nether for potions or wither skulls and end for wither,shulker, flgiht, etc." (full text in docs/route-rush-plan.md). Applied 2026-12-09.
 
 ## Traps
 - See `CLAUDE.md` > Traps (pinned CDN versions, font-family quoting, sync refs, Monte Carlo breeding).
@@ -58,12 +60,14 @@ None.
 - 2026-11-24 · Suggested to Tim (not built, he said "don't change anything yet"): add enderman XP farm + creeper/gunpowder farm, fold turtle egg into simple gold, drop wither rose first if trimming.
 - 2026-11-24 · Importance rank chosen by Claude from Tim's list (day-1 iron, cobblestone, wood, gold, auto wheat, raid, obsidian, shulker, wither skeleton, mob first).
 - 2026-11-24 · "Auto wheat" slot filled by a villager carrot/potato farm (203): no separate auto-wheat design found worth adding.
+- 2026-12-09 · Route rush verdicts (docs/route-rush-plan.md): golden carrots beat golden apples as food (6/14.4 vs 4/9.6, 8 nuggets vs 8 ingots); no fully automatic cow farm in Java (player must feed); diamond gear from default-table smiths needs no diamonds (experimental armorers do); obsidian farm placed after the dragon (dragon-alive case unverified).
 - 2026-11-24 · Repo renamed craft-horse → optimal-minecraft; new `craft-horse` repo forwards old links.
 
 ## NOT verified
 - Real iPhone.
 - Rates are creators' claims, not measured in game. 204–208 have no rate.
 - 203 after 1.21.5 crop-growth change; 204 on 1.21.6–1.21.8; 211 after 1.21.9 End change; 210 in 1.21.
+- Route rush: wheat output of a villager farm; obsidian farm with the dragon alive; real emerald totals for master smiths.
 - Tricks: TNT duper in 1.21.x, AFK fishing, water skiing after the 1.21.6 lead rework.
 
 ## Rejected / parked

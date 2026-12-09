@@ -20,3 +20,9 @@
 - **Suggested, not built:** enderman XP farm, creeper/gunpowder farm, fold turtle egg into simple gold, cut wither rose first.
 - **Verified:** picture-path check (0 missing); phone-view 393 + 1440, 0 failed requests; CHART_STATS 18 nodes / 1 crossing.
 - **Open:** Tim's pick on the suggestions; weak pictures listed in progress.md; 1 chart crossing.
+
+## 2026-12-09: ROUTE rush + automate-first
+- **Asked:** rush big farms (gold → golden-apple food, obsidian, Nether for potions/skulls, End for wither/shulker/flight); never do by hand what a simple farm does (one shulker, no cow pen, auto wheat, no iron mining, max smiths before diamonds).
+- **Decided (wiki-checked, docs/route-rush-plan.md):** golden carrots, not apples, as food; cow farm 205 is semi-auto (Java needs a player to breed); wheat via villager crop farm 203; smiths sell diamond gear for emeralds only (default table); branch mining + enchanting table cut; pumpkins + wither skeleton farm before the End; obsidian farm right after the dragon; one shulker in a boat → shulker farm.
+- **Built:** route.json 46→48 steps; plan.json 202 note fixed; 4 new icons.
+- **Verified:** node check (48 steps, 33 refs, 142 icons, 0 problems; caught 2 planted errors); phone-view WebKit 393 + desktop 1440: 142/142 icons loaded, 0 console errors, no overflow.
