@@ -26,3 +26,9 @@
 - **Decided (wiki-checked, docs/route-rush-plan.md):** golden carrots, not apples, as food; cow farm 205 is semi-auto (Java needs a player to breed); wheat via villager crop farm 203; smiths sell diamond gear for emeralds only (default table); branch mining + enchanting table cut; pumpkins + wither skeleton farm before the End; obsidian farm right after the dragon; one shulker in a boat → shulker farm.
 - **Built:** route.json 46→48 steps; plan.json 202 note fixed; 4 new icons.
 - **Verified:** node check (48 steps, 33 refs, 142 icons, 0 problems; caught 2 planted errors); phone-view WebKit 393 + desktop 1440: 142/142 icons loaded, 0 console errors, no overflow.
+
+## 2026-12-12: Brainstorm section
+- **Asked:** "could you add a brainstorm section to the minecraft app where I can just write down my ideas or whatnot or make my own optimal order list and whatnot."
+- **Built:** brainstorm/index.html + main-page card. Ideas + My order (picker of farms/tricks with icons, ▲▼✕, copy site route); localStorage `brainstorm.v1` + Export/Import JSON.
+- **Verified:** phone-view WebKit 393 + 1440, scripted add / move / copy route, no overflow.
+- **Open:** notes stay on one device (no backend); Export/Import moves them. Cloud sync would be Tim's call.

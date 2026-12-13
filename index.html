@@ -51,6 +51,7 @@
 const SECTIONS = [
   { name: 'Farms', href: 'farms/', icon: 'farms/icons/iron_ingot.png' },
   { name: 'Horses', href: 'horses/', icon: 'farms/icons/saddle.png' },
+  { name: 'Brainstorm', href: 'brainstorm/', icon: 'farms/icons/writable_book.png' },
 ];
 document.getElementById('grid').innerHTML = SECTIONS.map(s =>
   `<a class="sec" href="${s.href}"><img src="${s.icon}" alt=""><span>${s.name}</span></a>`).join('');
