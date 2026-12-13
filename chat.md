@@ -32,3 +32,4 @@
 - **Built:** brainstorm/index.html + main-page card. Ideas + My order (picker of farms/tricks with icons, ▲▼✕, copy site route); localStorage `brainstorm.v1` + Export/Import JSON.
 - **Verified:** phone-view WebKit 393 + 1440, scripted add / move / copy route, no overflow.
 - **Open:** notes stay on one device (no backend); Export/Import moves them. Cloud sync would be Tim's call.
+- **Later:** Tim: "turn those into like folders you can open and it's a blank page of notes I can write anything I want on." Ideas are now named pages, each a full-height sheet. Verified: old-format idea migrates, new/open/back/reopen at 393 + 1440. Folder rename Craft_Horse → Minecraft_Optimal FAILED (folder in use, likely VS Code); GitHub repo was already optimal-minecraft.

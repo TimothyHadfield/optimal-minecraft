@@ -31,6 +31,7 @@
       .main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: calc(100vh - 92px); }
       .panel { overflow-y: auto; }
       .panel h2 { display: block; }
+      .sheet { height: calc(100vh - 212px); }
     }
     .add { display: flex; gap: 6px; margin-bottom: 8px; }
     .in { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 7px 8px; background: #0f0a07; color: #f4ead5;
@@ -39,8 +40,18 @@
     .btn { flex: none; padding: 6px 12px; font-family: "Pixelify Sans", monospace; font-size: 15px; letter-spacing: 1px;
       background: #8b6f47; border: 2px solid #0a0805; box-shadow: inset 2px 2px 0 rgba(255,255,255,0.2), inset -2px -2px 0 rgba(0,0,0,0.3); }
     .btn:active, .sm:active { transform: translate(1px, 1px); }
-    .note { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 6px; }
-    .note textarea { display: block; overflow: hidden; min-height: 40px; }
+    .pg { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 6px; margin-bottom: 4px;
+      background: #1f1813; border: 2px solid #0a0805; }
+    .pg:hover, .pg:focus-visible { border-color: #ffd54a; }
+    .pg:active { transform: translate(1px, 1px); }
+    .pg .w { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .pg b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pg .pv { color: #a89880; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pg .dt { flex: none; color: #a89880; font-size: 13px; }
+    #pgBack { padding: 6px 10px; }
+    #pgTitle { font-weight: 600; color: #ffd54a; }
+    .sheet { display: block; width: 100%; height: calc(100vh - 150px); height: calc(100dvh - 150px); min-height: 240px; resize: none;
+      line-height: 1.45; padding: 10px; overflow-y: auto; }
     .sm { flex: none; width: 34px; height: 34px; padding: 0; background: #1f1813; border: 2px solid #0a0805; color: #a89880; font-size: 15px; line-height: 1; }
     .sm:disabled { opacity: 0.3; cursor: default; }
     .sm.x:hover { color: #e06050; }
@@ -63,8 +74,14 @@
     <div class="main">
       <section class="panel" id="ideas">
         <h2>Ideas</h2>
-        <div class="add"><textarea class="in" id="newIdea" rows="2" placeholder="New idea"></textarea><button class="btn" id="addIdea">ADD</button></div>
-        <div id="ideaList"></div>
+        <div id="ideaHome">
+          <div class="add"><input class="in" id="newIdea" placeholder="New page name" autocomplete="off"><button class="btn" id="addIdea">NEW</button></div>
+          <div id="ideaList"></div>
+        </div>
+        <div id="ideaPage" hidden>
+          <div class="add"><button class="btn" id="pgBack" aria-label="Back to pages">◀</button><input class="in" id="pgTitle" placeholder="Page name" autocomplete="off"><button class="sm x" id="pgDel" aria-label="Delete page">✕</button></div>
+          <textarea class="in sheet" id="pgText" placeholder="Write anything…"></textarea>
+        </div>
       </section>
       <section class="panel" id="order" hidden-m>
         <h2>My order</h2>
@@ -86,7 +103,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const KEY = 'brainstorm.v1';
 
-// ---- saved data: { ideas: [{id, text}], order: [{id, text, icon, ref}] } ----
+// ---- saved data: { ideas: [{id, title, text, at}], order: [{id, text, icon, ref}] } ----
 let D = { ideas: [], order: [] };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.ideas) && Array.isArray(s.order)) D = s; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
@@ -117,26 +134,44 @@ $('tabs').onclick = e => {
 const grow = t => { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; };   // hidden panel: sized when shown
 const growAll = () => document.querySelectorAll('.note textarea, .step textarea').forEach(grow);
 addEventListener('resize', growAll);
+// Each idea is a page: { id, title, text, at }. Old one-line ideas (before 12-12) become pages.
+const fixIdea = i => ({ id: i.id || uid(), title: i.title != null ? String(i.title) : String(i.text || '').split('\n')[0].slice(0, 40),
+  text: String(i.text || ''), at: i.at || Date.now() });
+D.ideas = D.ideas.map(fixIdea);
+const when = t => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 function drawIdeas() {
-  $('ideaList').innerHTML = D.ideas.length ? D.ideas.map(i =>
-    `<div class="note" data-id="${i.id}"><textarea class="in" rows="1">${esc(i.text)}</textarea><button class="sm x" aria-label="Delete">✕</button></div>`).join('')
-    : '<div class="empty">No ideas yet.</div>';
-  $('ideaList').querySelectorAll('textarea').forEach(grow);
+  $('ideaList').innerHTML = D.ideas.length ? D.ideas.map(i => {
+    const first = i.text.split('\n').find(l => l.trim() && l.trim() !== i.title.trim()) || '';
+    return `<button class="pg" data-id="${i.id}"><img class="ic" src="../farms/icons/writable_book.png" alt=""><span class="w"><b>${esc(i.title || 'Untitled')}</b><span class="pv">${esc(first)}</span></span><span class="dt">${when(i.at)}</span></button>`;
+  }).join('') : '<div class="empty">No pages yet. Name one and tap NEW.</div>';
 }
+let openId = null;
+const cur = () => D.ideas.find(x => x.id === openId);
+function openPage(id, push = true) {
+  openId = id; const i = cur(); if (!i) return;
+  $('pgTitle').value = i.title; $('pgText').value = i.text;
+  $('ideaHome').hidden = true; $('ideaPage').hidden = false;
+  if (push) history.pushState({ pg: id }, '');
+  if (!i.text) $('pgText').focus();
+}
+function closePage() { openId = null; $('ideaPage').hidden = true; $('ideaHome').hidden = false; drawIdeas(); }
+addEventListener('popstate', e => { if (e.state && e.state.pg) openPage(e.state.pg, false); else if (openId) closePage(); });
 $('addIdea').onclick = () => {
-  const t = $('newIdea').value.trim(); if (!t) return;
-  D.ideas.unshift({ id: uid(), text: t }); $('newIdea').value = ''; save(); drawIdeas();
+  const t = $('newIdea').value.trim() || 'Untitled';
+  const i = { id: uid(), title: t, text: '', at: Date.now() };
+  D.ideas.unshift(i); $('newIdea').value = ''; save(); openPage(i.id);
 };
-$('newIdea').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('addIdea').click(); };
-$('ideaList').oninput = e => {
-  const row = e.target.closest('.note'); if (!row) return;
-  const i = D.ideas.find(x => x.id === row.dataset.id); if (i) { i.text = e.target.value; save(); } grow(e.target);
-};
-$('ideaList').onclick = e => {
-  const b = e.target.closest('.x'); if (!b) return;
-  const id = b.closest('.note').dataset.id, i = D.ideas.find(x => x.id === id);
-  if (i && i.text.trim() && !confirm('Delete this idea?')) return;
-  D.ideas = D.ideas.filter(x => x.id !== id); save(); drawIdeas();
+$('newIdea').onkeydown = e => { if (e.key === 'Enter') $('addIdea').click(); };
+$('ideaList').onclick = e => { const b = e.target.closest('.pg'); if (b) openPage(b.dataset.id); };
+$('pgBack').onclick = () => { if (history.state && history.state.pg) history.back(); else closePage(); };
+const touch = () => { const i = cur(); if (!i) return; i.title = $('pgTitle').value; i.text = $('pgText').value; i.at = Date.now();
+  D.ideas = [i, ...D.ideas.filter(x => x !== i)]; save(); };   // last edited first
+$('pgTitle').oninput = touch; $('pgText').oninput = touch;
+$('pgDel').onclick = () => {
+  const i = cur(); if (!i) return;
+  if ((i.text.trim() || i.title.trim()) && !confirm(`Delete the page "${i.title || 'Untitled'}"?`)) return;
+  D.ideas = D.ideas.filter(x => x !== i); save();
+  if (history.state && history.state.pg) history.back(); else closePage();
 };
 
 // ---- my order ----
@@ -196,7 +231,7 @@ $('file').onchange = async () => {
     const ok = x => x && typeof x.text === 'string';
     if (!Array.isArray(j.ideas) || !Array.isArray(j.order)) throw 0;
     if ((D.ideas.length || D.order.length) && !confirm('Replace what is here with the file?')) return;
-    D = { ideas: j.ideas.filter(ok).map(i => ({ id: i.id || uid(), text: i.text })),
+    D = { ideas: j.ideas.filter(ok).map(fixIdea),
           order: j.order.filter(ok).map(s => ({ id: s.id || uid(), text: s.text, icon: s.icon || null, ref: s.ref || null })) };
     save(); drawIdeas(); drawOrder(); flash('Imported');
   } catch (e) { flash('Not a brainstorm file'); }
