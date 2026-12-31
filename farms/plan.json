@@ -1245,7 +1245,7 @@
    "why": "Still a big farm if you swap the scaffolding floors for top slabs. Build the trapdoor one first.",
    "warn": "As shown it fails since 1.19.3: mobs no longer spawn on scaffolding. Use top slabs for the floors.",
    "better": {
-    "label": "Build first",
+    "label": "Easier design",
     "ref": "farm:208",
     "note": "No scaffolding problem"
    }
