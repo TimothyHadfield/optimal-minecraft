@@ -27,6 +27,12 @@
 - **Built:** route.json 46→48 steps; plan.json 202 note fixed; 4 new icons.
 - **Verified:** node check (48 steps, 33 refs, 142 icons, 0 problems; caught 2 planted errors); phone-view WebKit 393 + desktop 1440: 142/142 icons loaded, 0 console errors, no overflow.
 
+## 2026-12-31: Farm verdicts and corrections
+- **Asked:** "taking a better look at each individual farm ... seeing which ones are actually worth building or which are the best of that specific farm"; "start with the investigation ... and screenshot/detail changes to the cite".
+- **Built:** a verdict + reason on all 84 farms, warnings on six, better designs named, corrected rates with old value and sources (`corrections`), witch farm 215, version 26.4.1, verdict chip + filter, `tools/check-farms.mjs`. Details in progress.md, "Farm verdicts".
+- **Rechecked before publishing:** each correction on the web; what couldn't be confirmed was dropped or worded as unsure.
+- **Open:** route still uses three "skip" farms; pictures have no permission found; no 3D guide or mod (not in this phase).
+
 ## 2026-12-12: Brainstorm section
 - **Asked:** "could you add a brainstorm section to the minecraft app where I can just write down my ideas or whatnot or make my own optimal order list and whatnot."
 - **Built:** brainstorm/index.html + main-page card. Ideas + My order (picker of farms/tricks with icons, ▲▼✕, copy site route); localStorage `brainstorm.v1` + Export/Import JSON.

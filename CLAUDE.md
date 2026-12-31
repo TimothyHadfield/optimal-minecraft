@@ -22,6 +22,9 @@ calculator: 0-100 perfection score, a saved stable, breeding advice). Used on iP
 - `farms/index.html`: the Farms section (plain JS, no Babel): list + detail, Farms/Tricks toggle,
   search. Data: `farms/farms.json` (27 ianxofour videos, one record each) and `farms/tricks.json`.
   `docs/farms-catalogue.md`: the video catalogue with every download link and source.
+  `plan.json` also holds each farm's `verdict` (worth / late / skip), `why`, `warn` (the game broke it)
+  and `better` (a stronger design: `ref` to our farm, or name + url). A corrected fact keeps its old
+  value, date and sources in the record's `corrections` in farms.json. `pic: false` = no picture yet.
   FARMS list is sorted by `rank` in `farms/plan.json` (1 first, no rank last A-Z).
   CHART tab (`farms/chart.js`): only farms with `core: true` in plan.json, every prereq link rated 2-5
   between them, laid out by `farms/corelayout.js` (straight lines, a seeded search for 0 crossings and
@@ -49,7 +52,9 @@ calculator: 0-100 perfection score, a saved stable, breeding advice). Used on iP
 Needs internet (React, Babel and Google Fonts come from CDNs).
 
 ## Test
-No test suite. Verify with `node ~/.claude/tools/phone-view.mjs <url>` (phone and `--desktop`).
+`node tools/check-farms.mjs` checks the farm data: no farm removed, a verdict and a short reason on
+each, no gaps in the ranks, 2 sources (or 1 official) behind every correction, links and pictures exist.
+Run it after any change to `farms/*.json`. Everything else: `node ~/.claude/tools/phone-view.mjs <url>` (phone and `--desktop`).
 Seed a stable with `--local 'horse_perfect=[{"id":1,"name":"A","speed":12,"jump":4,"hearts":14},...]'`.
 phone-view `--do fill:`/`click:` selectors cannot contain `=`; drive inputs through `--eval`
 (native value setter + `input` event) instead.
