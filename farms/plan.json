@@ -60,7 +60,9 @@
     "diorite": 1
    },
    "rank": 21,
-   "core": false
+   "core": false,
+   "verdict": "late",
+   "why": "Best single concrete farm, but only big builders need this much."
   },
   "farm:2": {
    "stage": "late",
@@ -112,8 +114,15 @@
     "coal": 1,
     "granite": 1
    },
-   "rank": 42,
-   "core": false
+   "rank": 43,
+   "core": false,
+   "verdict": "skip",
+   "why": "Its own maker sends 1.21+ players to the Instant Concrete Factory.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:1",
+    "note": "28,800/h, made for 1.21+"
+   }
   },
   "farm:3": {
    "stage": "mid",
@@ -170,8 +179,16 @@
     "cobweb": 3,
     "turtle_egg": 2
    },
-   "rank": 32,
-   "core": false
+   "rank": 33,
+   "core": false,
+   "verdict": "late",
+   "why": "About the same skulls as the simple wither skeleton farm for more work. You gain blaze rods.",
+   "better": {
+    "label": "Easier design",
+    "name": "FrunoCraft fortress farm",
+    "url": "https://www.youtube.com/watch?v=EpoJlrPYwNU",
+    "note": "60 skulls and 750 blaze rods/h, built in under 3 hours"
+   }
   },
   "farm:4": {
    "stage": "early",
@@ -209,8 +226,16 @@
     "coal": 2,
     "water_bucket": 1
    },
-   "rank": 33,
-   "core": false
+   "rank": 34,
+   "core": false,
+   "verdict": "worth",
+   "why": "Cheap, and any colour you want.",
+   "better": {
+    "label": "Newer design",
+    "name": "wattles wool farm",
+    "url": "https://www.youtube.com/watch?v=egYPZJNxSSY",
+    "note": "Made for 26.3"
+   }
   },
   "farm:5": {
    "stage": "mid",
@@ -270,7 +295,15 @@
     "podzol": 1
    },
    "rank": 8,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "You never stop needing wood.",
+   "better": {
+    "label": "Better design",
+    "name": "ncolyer tree farm",
+    "url": "https://www.youtube.com/watch?v=KNs2Aqn5aro",
+    "note": "This farm upgraded: 13,000+ logs/h, sorts and composts, up to 26.4"
+   }
   },
   "farm:6": {
    "stage": "mid",
@@ -307,8 +340,10 @@
     "netherrack": 2,
     "water_bucket": 2
    },
-   "rank": 56,
-   "core": false
+   "rank": 57,
+   "core": false,
+   "verdict": "late",
+   "why": "Only helps other mob farms, and must be reset after every restart."
   },
   "farm:7": {
    "stage": "late",
@@ -345,8 +380,10 @@
     "lava_bucket": 1,
     "looting_iii_sword": 1
    },
-   "rank": 45,
-   "core": false
+   "rank": 46,
+   "core": false,
+   "verdict": "skip",
+   "why": "Mining gives plenty of copper. Its maker only claims it up to 1.21.1."
   },
   "farm:8": {
    "stage": "late",
@@ -400,13 +437,15 @@
     "lava_bucket": 1
    },
    "rank": 13,
-   "core": true
+   "core": true,
+   "verdict": "late",
+   "why": "Huge output, but few people need it, and it runs on a live wither."
   },
   "farm:9": {
    "stage": "mid",
    "milestone": "nether",
    "icon": "villager_trades",
-   "short": "Lock cheap villager prices with long rail trips.",
+   "short": "Locks cheap villager prices with long rail trips, for 1.17 to 1.19.",
    "steps": [
     "Lay a long powered rail line",
     "Ride villagers far out and back",
@@ -429,8 +468,16 @@
     "gold_ingot": 82,
     "redstone": 14
    },
-   "rank": 43,
-   "core": false
+   "rank": 44,
+   "core": false,
+   "verdict": "skip",
+   "why": "A normal trading hall is enough.",
+   "warn": "Its maker only claims it up to 1.19 and reported trouble from 1.19.4. Not confirmed in newer versions.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:24",
+    "note": "Cheap trades without the trick"
+   }
   },
   "farm:10": {
    "stage": "late",
@@ -491,8 +538,16 @@
     "slime_ball": 2,
     "ender_pearl": 1
    },
-   "rank": 41,
-   "core": false
+   "rank": 42,
+   "core": false,
+   "verdict": "late",
+   "why": "You rarely need tears, and the creeper farm gives more gunpowder.",
+   "better": {
+    "label": "Newer design",
+    "name": "BlazedMC ghast farm, by Triloms",
+    "url": "https://www.youtube.com/watch?v=0LZd8hxLBUA",
+    "note": "Made for 26.4"
+   }
   },
   "farm:11": {
    "stage": "late",
@@ -542,7 +597,15 @@
     "quartz": 1
    },
    "rank": 14,
-   "core": true
+   "core": true,
+   "verdict": "late",
+   "why": "Mostly for black dye.",
+   "better": {
+    "label": "Better design",
+    "name": "Loofary wither rose farm",
+    "url": "https://www.youtube.com/watch?v=z88ggNHsdN4",
+    "note": "Maker says about 18,000/h, 1.21 to 26.2"
+   }
   },
   "farm:12": {
    "stage": "mid",
@@ -591,13 +654,21 @@
     "turtle_egg": 1
    },
    "rank": 11,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "Pearls, string, quartz and obsidian in one place. A small one is enough.",
+   "better": {
+    "label": "Easier design",
+    "name": "Chapman bartering farm",
+    "url": "https://www.youtube.com/watch?v=cyqaoMGG-84",
+    "note": "32,000 drops/h with a big gold farm"
+   }
   },
   "farm:13": {
    "stage": "late",
    "milestone": "nether",
    "icon": "emerald",
-   "short": "Stacking raid farm: emeralds, totems, witch drops.",
+   "short": "Stacking raid farm, for 1.16 to 1.20 only.",
    "steps": [
     "Find open ocean, far from land",
     "Build platform, beacon and kill line",
@@ -658,8 +729,16 @@
     "nether_star": 1,
     "lava_bucket": 1
    },
-   "rank": 70,
-   "core": false
+   "rank": 71,
+   "core": false,
+   "verdict": "skip",
+   "why": "Does not work in current versions.",
+   "warn": "Does not work in 1.21 or newer: raids changed.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:213",
+    "note": "Made for 1.21.2 and newer"
+   }
   },
   "farm:14": {
    "stage": "mid",
@@ -708,7 +787,15 @@
     "ender_pearl": 1
    },
    "rank": 22,
-   "core": false
+   "core": false,
+   "verdict": "late",
+   "why": "The enderman farm is an easier way to get XP. Build this one for sea lanterns.",
+   "better": {
+    "label": "Easier design",
+    "name": "UForced guardian farm",
+    "url": "https://www.youtube.com/watch?v=CDAhKzY8XKs",
+    "note": "30,000+ items/h, works on 26.3"
+   }
   },
   "farm:15": {
    "stage": "late",
@@ -764,7 +851,15 @@
     "shulker": 1
    },
    "rank": 16,
-   "core": true
+   "core": true,
+   "verdict": "late",
+   "why": "Shulker boxes change the game, but a newer design makes four times as many shells.",
+   "better": {
+    "label": "Better design",
+    "name": "EndingCredits shulker farm",
+    "url": "https://www.youtube.com/watch?v=pQfJChwRpXs",
+    "note": "950 shells/h, no portals, up to 26.3"
+   }
   },
   "farm:16": {
    "stage": "mid",
@@ -816,8 +911,10 @@
     "oxeye_daisy": 31,
     "quartz": 3
    },
-   "rank": 34,
-   "core": false
+   "rank": 35,
+   "core": false,
+   "verdict": "late",
+   "why": "One hive covers most needs. Scale up only for honey blocks."
   },
   "farm:17": {
    "stage": "mid",
@@ -871,7 +968,15 @@
     "slime_ball": 1
    },
    "rank": 12,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "You need skulls for beacons, and there is no spawn-proofing to do.",
+   "better": {
+    "label": "Newer design",
+    "name": "Voltrox wither skeleton farm",
+    "url": "https://www.youtube.com/watch?v=TMKrBswfSgM",
+    "note": "140 skulls/h, made for 26.3"
+   }
   },
   "farm:18": {
    "stage": "mid",
@@ -917,7 +1022,15 @@
     "slime_ball": 1
    },
    "rank": 20,
-   "core": false
+   "core": false,
+   "verdict": "skip",
+   "why": "Potion-based slime farms need no swamp and no slime chunk.",
+   "better": {
+    "label": "Better design",
+    "name": "bigbooty17 oozing slime farm",
+    "url": "https://www.youtube.com/watch?v=Ln-F7y669nk",
+    "note": "1.21+, build it anywhere"
+   }
   },
   "farm:19": {
    "stage": "mid",
@@ -956,13 +1069,15 @@
     "carrot": 1
    },
    "rank": 10,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "Best return for the effort: gold and fast XP from few materials."
   },
   "farm:20": {
    "stage": "mid",
    "milestone": "nether",
    "icon": "ominous_bottle",
-   "short": "Stores raid captains for bad omen on demand.",
+   "short": "Stores raid captains, for 1.16 to 1.20 only.",
    "steps": [
     "Build the AFK raid farm first",
     "Platform above the drop shaft",
@@ -992,8 +1107,16 @@
     "coal": 1,
     "lava_bucket": 1
    },
-   "rank": 44,
-   "core": false
+   "rank": 45,
+   "core": false,
+   "verdict": "skip",
+   "why": "An add-on for a raid farm that no longer works.",
+   "warn": "Stops at 1.20: raids changed in 1.21.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:213",
+    "note": "Needs no captains"
+   }
   },
   "farm:21": {
    "stage": "early",
@@ -1008,14 +1131,17 @@
    ],
    "prereqs": [],
    "raw": {},
-   "rank": 83,
-   "core": false
+   "rank": 84,
+   "core": false,
+   "verdict": "skip",
+   "why": "A travel trick, not a farm.",
+   "warn": "Its maker only claims it up to 1.19. Not confirmed in newer versions."
   },
   "farm:22": {
    "stage": "mid",
    "milestone": "nether",
    "icon": "emerald",
-   "short": "AFK raid farm on the ocean: 3000 emeralds/hour.",
+   "short": "AFK raid farm on the ocean, for 1.16 to 1.20 only.",
    "steps": [
     "Find open ocean far from land",
     "Build the platform and drop shaft",
@@ -1053,13 +1179,21 @@
     "lava_bucket": 1
    },
    "rank": 24,
-   "core": false
+   "core": false,
+   "verdict": "skip",
+   "why": "Does not work in current versions.",
+   "warn": "Stops at 1.20: raids changed in 1.21.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:213",
+    "note": "Made for 1.21.2 and newer"
+   }
   },
   "farm:23": {
    "stage": "mid",
    "milestone": "nether",
    "icon": "gunpowder",
-   "short": "Mob farm: gunpowder, bones, string, arrows.",
+   "short": "Mob farm. Build the floors from top slabs since 1.19.3.",
    "steps": [
     "Pick low flat desert near ocean",
     "Build scaffolding spawn floors",
@@ -1106,7 +1240,15 @@
     "water_bucket": 1
    },
    "rank": 25,
-   "core": false
+   "core": false,
+   "verdict": "late",
+   "why": "Still a big farm if you swap the scaffolding floors for top slabs. Build the trapdoor one first.",
+   "warn": "As shown it fails since 1.19.3: mobs no longer spawn on scaffolding. Use top slabs for the floors.",
+   "better": {
+    "label": "Build first",
+    "ref": "farm:208",
+    "note": "No scaffolding problem"
+   }
   },
   "farm:24": {
    "stage": "early",
@@ -1148,7 +1290,15 @@
    ],
    "raw": {},
    "rank": 5,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "Mending, tools and food for almost nothing.",
+   "better": {
+    "label": "Newer design",
+    "name": "LaZ1en trading hall and breeder",
+    "url": "https://www.youtube.com/watch?v=0YhDv5V-c_Q",
+    "note": "Works on 26.1"
+   }
   },
   "farm:25": {
    "stage": "late",
@@ -1183,8 +1333,10 @@
     "obsidian": 1,
     "water_bucket": 1
    },
-   "rank": 55,
-   "core": false
+   "rank": 56,
+   "core": false,
+   "verdict": "skip",
+   "why": "A trick for one fight, not a farm. Good for killing the dragon."
   },
   "farm:26": {
    "stage": "mid",
@@ -1233,8 +1385,16 @@
     "slime_ball": 8,
     "obsidian": 2
    },
-   "rank": 69,
-   "core": false
+   "rank": 70,
+   "core": false,
+   "verdict": "late",
+   "why": "You only need one or two tridents.",
+   "better": {
+    "label": "Newer design",
+    "name": "SpawnCamped trident farm",
+    "url": "https://www.youtube.com/watch?v=pv9zr2S8Rw8",
+    "note": "Made for 26.4"
+   }
   },
   "farm:27": {
    "stage": "early",
@@ -1256,7 +1416,9 @@
     "lava_bucket": 1
    },
    "rank": 1,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "The right first farm: iron for everything after it."
   },
   "farm:101": {
    "stage": "early",
@@ -1275,7 +1437,9 @@
     "oak_log": 1
    },
    "rank": 2,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "First food, and it breeds cows."
   },
   "farm:102": {
    "stage": "early",
@@ -1293,8 +1457,15 @@
     "water_bucket": 1,
     "oak_log": 1
    },
-   "rank": 48,
-   "core": false
+   "rank": 49,
+   "core": false,
+   "verdict": "skip",
+   "why": "The villager farm grows carrots by itself.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:203",
+    "note": "454 carrots/h"
+   }
   },
   "farm:103": {
    "stage": "early",
@@ -1312,8 +1483,15 @@
     "water_bucket": 1,
     "oak_log": 1
    },
-   "rank": 49,
-   "core": false
+   "rank": 50,
+   "core": false,
+   "verdict": "skip",
+   "why": "The villager farm grows potatoes by itself.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:203",
+    "note": "Plant potatoes in it"
+   }
   },
   "farm:104": {
    "stage": "early",
@@ -1331,8 +1509,10 @@
     "water_bucket": 1,
     "oak_log": 1
    },
-   "rank": 68,
-   "core": false
+   "rank": 69,
+   "core": false,
+   "verdict": "skip",
+   "why": "Worse food than wheat."
   },
   "farm:105": {
    "stage": "early",
@@ -1350,8 +1530,15 @@
     "water_bucket": 2,
     "oak_log": 1
    },
-   "rank": 50,
-   "core": false
+   "rank": 51,
+   "core": false,
+   "verdict": "skip",
+   "why": "The automatic one is easy enough.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:212",
+    "note": "250/h"
+   }
   },
   "farm:106": {
    "stage": "early",
@@ -1369,8 +1556,15 @@
     "water_bucket": 2,
     "oak_log": 1
    },
-   "rank": 51,
-   "core": false
+   "rank": 52,
+   "core": false,
+   "verdict": "skip",
+   "why": "The automatic one is easy enough.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:212",
+    "note": "1,250 slices/h"
+   }
   },
   "farm:107": {
    "stage": "early",
@@ -1388,7 +1582,9 @@
     "water_bucket": 2
    },
    "rank": 4,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "Paper and books from day one."
   },
   "farm:108": {
    "stage": "early",
@@ -1404,8 +1600,16 @@
    "raw": {
     "bamboo": 20
    },
-   "rank": 64,
-   "core": false
+   "rank": 65,
+   "core": false,
+   "verdict": "worth",
+   "why": "Scaffolding for many of the other farms.",
+   "better": {
+    "label": "Automatic design",
+    "name": "RasberryGum bamboo farm",
+    "url": "https://www.youtube.com/watch?v=9_syROsvzMA",
+    "note": "750+/h, made for 26.2"
+   }
   },
   "farm:109": {
    "stage": "early",
@@ -1422,8 +1626,10 @@
     "sand": 10,
     "cactus": 10
    },
-   "rank": 71,
-   "core": false
+   "rank": 72,
+   "core": false,
+   "verdict": "skip",
+   "why": "Only good for green dye."
   },
   "farm:110": {
    "stage": "early",
@@ -1440,8 +1646,15 @@
     "kelp": 10,
     "water_bucket": 2
    },
-   "rank": 52,
-   "core": false
+   "rank": 53,
+   "core": false,
+   "verdict": "skip",
+   "why": "Build the automatic one if you want kelp for fuel.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:207",
+    "note": "Harvests itself"
+   }
   },
   "farm:111": {
    "stage": "early",
@@ -1458,8 +1671,10 @@
     "cocoa_beans": 24,
     "jungle_log": 12
    },
-   "rank": 82,
-   "core": false
+   "rank": 83,
+   "core": false,
+   "verdict": "skip",
+   "why": "Only brown dye and cookies."
   },
   "farm:112": {
    "stage": "early",
@@ -1475,8 +1690,10 @@
    "raw": {
     "sweet_berries": 28
    },
-   "rank": 72,
-   "core": false
+   "rank": 73,
+   "core": false,
+   "verdict": "skip",
+   "why": "Weak food. Carrots are better."
   },
   "farm:113": {
    "stage": "mid",
@@ -1493,8 +1710,10 @@
     "soul_sand": 36,
     "nether_wart": 36
    },
-   "rank": 46,
-   "core": false
+   "rank": 47,
+   "core": false,
+   "verdict": "worth",
+   "why": "Needed for potions. A small patch is enough."
   },
   "farm:114": {
    "stage": "early",
@@ -1512,8 +1731,10 @@
     "red_mushroom": 4,
     "brown_mushroom": 4
    },
-   "rank": 73,
-   "core": false
+   "rank": 74,
+   "core": false,
+   "verdict": "skip",
+   "why": "Tiny output for the work."
   },
   "farm:115": {
    "stage": "early",
@@ -1530,8 +1751,10 @@
     "oak_sapling": 10,
     "coal": 3
    },
-   "rank": 47,
-   "core": false
+   "rank": 48,
+   "core": false,
+   "verdict": "worth",
+   "why": "Day-one wood, until you have the big tree farm."
   },
   "farm:116": {
    "stage": "early",
@@ -1548,8 +1771,10 @@
     "spruce_sapling": 4,
     "bone_meal": 3
    },
-   "rank": 57,
-   "core": false
+   "rank": 58,
+   "core": false,
+   "verdict": "worth",
+   "why": "The best wood you can chop by hand."
   },
   "farm:117": {
    "stage": "early",
@@ -1573,7 +1798,9 @@
     "oak_log": 2
    },
    "rank": 3,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "Leather for books, and steak."
   },
   "farm:118": {
    "stage": "early",
@@ -1595,8 +1822,15 @@
    "raw": {
     "carrot": 20
    },
-   "rank": 58,
-   "core": false
+   "rank": 59,
+   "core": false,
+   "verdict": "skip",
+   "why": "Cows give food and leather.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:117",
+    "note": "Beef and leather"
+   }
   },
   "farm:119": {
    "stage": "early",
@@ -1620,8 +1854,15 @@
     "wheat": 4,
     "iron_ingot": 2
    },
-   "rank": 59,
-   "core": false
+   "rank": 60,
+   "core": false,
+   "verdict": "skip",
+   "why": "Keep three sheep for a bed, then build the wool farm.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:4",
+    "note": "500 wool/h"
+   }
   },
   "farm:120": {
    "stage": "early",
@@ -1644,8 +1885,10 @@
     "oak_log": 15,
     "wheat_seeds": 10
    },
-   "rank": 36,
-   "core": false
+   "rank": 37,
+   "core": false,
+   "verdict": "worth",
+   "why": "Eggs to start the cooked chicken farm."
   },
   "farm:121": {
    "stage": "early",
@@ -1675,8 +1918,15 @@
     "oak_log": 18,
     "wheat_seeds": 8
    },
-   "rank": 60,
-   "core": false
+   "rank": 61,
+   "core": false,
+   "verdict": "skip",
+   "why": "The cooked chicken farm already does this.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:204",
+    "note": "Collects eggs and cooks"
+   }
   },
   "farm:122": {
    "stage": "early",
@@ -1699,8 +1949,10 @@
     "oak_log": 14,
     "carrot": 10
    },
-   "rank": 74,
-   "core": false
+   "rank": 75,
+   "core": false,
+   "verdict": "skip",
+   "why": "Rabbit drops have almost no use."
   },
   "farm:123": {
    "stage": "early",
@@ -1721,8 +1973,10 @@
     "iron_ingot": 2,
     "coal": 1
    },
-   "rank": 61,
-   "core": false
+   "rank": 62,
+   "core": false,
+   "verdict": "worth",
+   "why": "Comb makes more hives and waxes copper."
   },
   "farm:124": {
    "stage": "early",
@@ -1738,8 +1992,10 @@
    "raw": {
     "string": 2
    },
-   "rank": 62,
-   "core": false
+   "rank": 63,
+   "core": false,
+   "verdict": "skip",
+   "why": "Villagers sell better books."
   },
   "farm:125": {
    "stage": "early",
@@ -1758,7 +2014,9 @@
     "water_bucket": 1
    },
    "rank": 23,
-   "core": false
+   "core": false,
+   "verdict": "worth",
+   "why": "Two buckets. Fine until the big cobblestone farm."
   },
   "farm:126": {
    "stage": "mid",
@@ -1782,8 +2040,10 @@
     "soul_soil": 1,
     "blue_ice": 1
    },
-   "rank": 75,
-   "core": false
+   "rank": 76,
+   "core": false,
+   "verdict": "skip",
+   "why": "Decoration, and easy to mine."
   },
   "farm:127": {
    "stage": "early",
@@ -1800,8 +2060,10 @@
     "cobblestone": 201,
     "water_bucket": 2
    },
-   "rank": 63,
-   "core": false
+   "rank": 64,
+   "core": false,
+   "verdict": "worth",
+   "why": "Easy early XP if you find a spawner."
   },
   "farm:128": {
    "stage": "early",
@@ -1824,8 +2086,15 @@
     "cobblestone": 901,
     "water_bucket": 8
    },
-   "rank": 39,
-   "core": false
+   "rank": 40,
+   "core": false,
+   "verdict": "skip",
+   "why": "The trapdoor mob farm is far better.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:208",
+    "note": "Same mobs, many more"
+   }
   },
   "farm:129": {
    "stage": "early",
@@ -1855,8 +2124,16 @@
     "oak_log": 6,
     "water_bucket": 1
    },
-   "rank": 40,
-   "core": false
+   "rank": 41,
+   "core": false,
+   "verdict": "worth",
+   "why": "Fills your trading hall.",
+   "better": {
+    "label": "Newer design",
+    "name": "ReytGood villager breeder",
+    "url": "https://www.youtube.com/watch?v=kcjd1vMCl24",
+    "note": "Fixed after baby villagers changed size"
+   }
   },
   "farm:130": {
    "stage": "early",
@@ -1881,8 +2158,15 @@
     "sand": 8,
     "iron_ingot": 5
    },
-   "rank": 35,
-   "core": false
+   "rank": 36,
+   "core": false,
+   "verdict": "skip",
+   "why": "The same idea as the day-1 iron farm.",
+   "better": {
+    "label": "Use instead",
+    "ref": "farm:27",
+    "note": "175/h, 335 with lava"
+   }
   },
   "farm:131": {
    "stage": "early",
@@ -1905,8 +2189,10 @@
     "iron_ingot": 10,
     "oak_log": 9
    },
-   "rank": 53,
-   "core": false
+   "rank": 54,
+   "core": false,
+   "verdict": "worth",
+   "why": "Turns plant waste into bone meal."
   },
   "farm:132": {
    "stage": "early",
@@ -1924,8 +2210,10 @@
     "sand": 6,
     "pumpkin": 1
    },
-   "rank": 66,
-   "core": false
+   "rank": 67,
+   "core": false,
+   "verdict": "skip",
+   "why": "Only for the snow that the obsidian and wither rose farms use."
   },
   "farm:133": {
    "stage": "mid",
@@ -1948,8 +2236,10 @@
     "water_bucket": 2,
     "silk_touch_pickaxe": 1
    },
-   "rank": 65,
-   "core": false
+   "rank": 66,
+   "core": false,
+   "verdict": "skip",
+   "why": "Silk Touch in an ice biome is faster."
   },
   "farm:134": {
    "stage": "early",
@@ -1972,8 +2262,10 @@
     "bone_meal": 64,
     "sunflower": 4
    },
-   "rank": 76,
-   "core": false
+   "rank": 77,
+   "core": false,
+   "verdict": "skip",
+   "why": "Bone meal a flower when you need dye."
   },
   "farm:135": {
    "stage": "early",
@@ -1990,8 +2282,10 @@
     "cobblestone": 16,
     "glow_berries": 8
    },
-   "rank": 77,
-   "core": false
+   "rank": 78,
+   "core": false,
+   "verdict": "skip",
+   "why": "Only a light and weak food."
   },
   "farm:136": {
    "stage": "late",
@@ -2014,8 +2308,10 @@
     "end_stone": 5,
     "chorus_flower": 5
    },
-   "rank": 78,
-   "core": false
+   "rank": 79,
+   "core": false,
+   "verdict": "skip",
+   "why": "The End is already full of it."
   },
   "farm:137": {
    "stage": "mid",
@@ -2033,7 +2329,9 @@
     "iron_ingot": 2
    },
    "rank": 9,
-   "core": true
+   "core": true,
+   "verdict": "skip",
+   "why": "Breed one pair once for the eggs other farms need. No farm required."
   },
   "farm:138": {
    "stage": "mid",
@@ -2050,8 +2348,16 @@
     "string": 6,
     "slime_ball": 5
    },
-   "rank": 79,
-   "core": false
+   "rank": 80,
+   "core": false,
+   "verdict": "skip",
+   "why": "Only decoration.",
+   "better": {
+    "label": "Bigger design",
+    "name": "RadicalElder froglight farm",
+    "url": "https://www.youtube.com/watch?v=0MQfnsw1-70",
+    "note": "20,000/h, made for 26.4"
+   }
   },
   "farm:139": {
    "stage": "early",
@@ -2070,8 +2376,10 @@
     "copper_ingot": 1,
     "feather": 1
    },
-   "rank": 80,
-   "core": false
+   "rank": 81,
+   "core": false,
+   "verdict": "skip",
+   "why": "Six scutes make wolf armor, and then you are done."
   },
   "farm:140": {
    "stage": "early",
@@ -2087,8 +2395,10 @@
    "raw": {
     "water_bucket": 2
    },
-   "rank": 67,
-   "core": false
+   "rank": 68,
+   "core": false,
+   "verdict": "worth",
+   "why": "Two buckets and you never run out of water."
   },
   "farm:141": {
    "stage": "early",
@@ -2107,8 +2417,10 @@
     "lava_bucket": 1,
     "pointed_dripstone": 1
    },
-   "rank": 54,
-   "core": false
+   "rank": 55,
+   "core": false,
+   "verdict": "worth",
+   "why": "Free furnace fuel with no upkeep."
   },
   "farm:142": {
    "stage": "early",
@@ -2131,8 +2443,16 @@
     "cobblestone": 25,
     "moss_block": 1
    },
-   "rank": 81,
-   "core": false
+   "rank": 82,
+   "core": false,
+   "verdict": "worth",
+   "why": "Compost it for bone meal.",
+   "better": {
+    "label": "Automatic design",
+    "name": "BrianCraft bone meal farm",
+    "url": "https://www.youtube.com/watch?v=evi-X1qbQ7Y",
+    "note": "1,200+ bone meal/h, made for 26.3"
+   }
   },
   "trick:lava-cast-portal": {
    "stage": "early",
@@ -3350,7 +3670,9 @@
     "name_tag": 1
    },
    "rank": 17,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "Six times the day-1 farm, and measured by its maker."
   },
   "farm:202": {
    "stage": "early",
@@ -3399,7 +3721,9 @@
     "lava_bucket": 1
    },
    "rank": 6,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "Tiny build, huge output."
   },
   "farm:203": {
    "stage": "early",
@@ -3447,7 +3771,9 @@
     "dirt": 64
    },
    "rank": 19,
-   "core": false
+   "core": false,
+   "verdict": "worth",
+   "why": "Endless food, and farmers buy the crops for emeralds."
   },
   "farm:204": {
    "stage": "mid",
@@ -3498,8 +3824,16 @@
     "dirt": 16,
     "egg": 64
    },
-   "rank": 29,
-   "core": false
+   "rank": 30,
+   "core": false,
+   "verdict": "worth",
+   "why": "Tiny, cheap, and cooks the food for you.",
+   "better": {
+    "label": "Newer design",
+    "name": "Triloms chicken farm",
+    "url": "https://www.youtube.com/watch?v=2MdXmbqZ12A",
+    "note": "Made for 26.4"
+   }
   },
   "farm:205": {
    "stage": "mid",
@@ -3548,8 +3882,16 @@
     "water_bucket": 1,
     "wheat": 40
    },
-   "rank": 30,
-   "core": false
+   "rank": 31,
+   "core": false,
+   "verdict": "skip",
+   "why": "You must feed the cows and press the button. A hoglin farm runs by itself.",
+   "better": {
+    "label": "Better design",
+    "name": "Rays Works hoglin farm, by Shulkercraft",
+    "url": "https://www.youtube.com/watch?v=GlgCZbHSk6c",
+    "note": "1,700 cooked porkchops and 250 leather/h, needs a crimson forest"
+   }
   },
   "farm:206": {
    "stage": "mid",
@@ -3595,8 +3937,16 @@
     "sugar_cane": 19,
     "water_bucket": 1
    },
-   "rank": 31,
-   "core": false
+   "rank": 32,
+   "core": false,
+   "verdict": "worth",
+   "why": "Paper to trade, and rockets for the elytra.",
+   "better": {
+    "label": "Other design",
+    "name": "Adil Gamez sugar cane farm",
+    "url": "https://www.youtube.com/watch?v=167OL2dsey4",
+    "note": "2,700+/h, up to 26.4"
+   }
   },
   "farm:207": {
    "stage": "mid",
@@ -3647,8 +3997,16 @@
     "kelp": 16,
     "water_bucket": 1
    },
-   "rank": 37,
-   "core": false
+   "rank": 38,
+   "core": false,
+   "verdict": "late",
+   "why": "Only to fuel a big smelter.",
+   "better": {
+    "label": "Other design",
+    "name": "ReytGood kelp farm",
+    "url": "https://www.youtube.com/watch?v=s_0d5Jw4MrM",
+    "note": "6,000+/h, up to 26.4"
+   }
   },
   "farm:208": {
    "stage": "early",
@@ -3692,7 +4050,15 @@
     "water_bucket": 1
    },
    "rank": 7,
-   "core": true
+   "core": true,
+   "verdict": "worth",
+   "why": "Easy early bones, string and gunpowder.",
+   "better": {
+    "label": "Newer design",
+    "name": "Jumper mob farm",
+    "url": "https://www.youtube.com/watch?v=6eWeZuVAjso",
+    "note": "6,500 items/h, made for 26.4"
+   }
   },
   "farm:209": {
    "stage": "mid",
@@ -3743,7 +4109,15 @@
     "water_bucket": 2
    },
    "rank": 27,
-   "core": false
+   "core": false,
+   "verdict": "worth",
+   "why": "Rockets for the elytra, with no cats and no redstone.",
+   "better": {
+    "label": "Easier design",
+    "name": "Voltrox creeper farm",
+    "url": "https://www.youtube.com/watch?v=6rips70whaE",
+    "note": "About 1,340/h, no snow golems"
+   }
   },
   "farm:210": {
    "stage": "mid",
@@ -3785,7 +4159,9 @@
     "lava_bucket": 4
    },
    "rank": 26,
-   "core": false
+   "core": false,
+   "verdict": "late",
+   "why": "Most players need a few dozen rods, and a plain spawner gives that."
   },
   "farm:211": {
    "stage": "late",
@@ -3839,8 +4215,10 @@
     "quartz": 2,
     "name_tag": 1
    },
-   "rank": 28,
-   "core": false
+   "rank": 29,
+   "core": false,
+   "verdict": "worth",
+   "why": "The best XP for the effort once you reach the End."
   },
   "farm:212": {
    "stage": "mid",
@@ -3889,8 +4267,10 @@
     "melon_seeds": 40,
     "water_bucket": 1
    },
-   "rank": 38,
-   "core": false
+   "rank": 39,
+   "core": false,
+   "verdict": "worth",
+   "why": "Easy emeralds: farmers buy both."
   },
   "farm:213": {
    "stage": "late",
@@ -3951,7 +4331,15 @@
     "ominous_bottle": 1
    },
    "rank": 15,
-   "core": true
+   "core": true,
+   "verdict": "late",
+   "why": "The best documented raid farm. Uses more ominous bottles than it returns.",
+   "better": {
+    "label": "Easier design",
+    "name": "FrunoCraft raid farm",
+    "url": "https://www.youtube.com/watch?v=5By1E7159WU",
+    "note": "700 emeralds and 80 totems/h, built in 90 minutes"
+   }
   },
   "farm:214": {
    "stage": "late",
@@ -4019,7 +4407,35 @@
     "flint": 1
    },
    "rank": 18,
-   "core": true
+   "core": true,
+   "verdict": "late",
+   "why": "Almost three times the simple gold farm, but a big build."
+  },
+  "farm:215": {
+   "stage": "mid",
+   "milestone": "nether",
+   "icon": "redstone",
+   "short": "Witch hut farm: redstone, glowstone, gunpowder.",
+   "steps": [
+    "Find a witch hut in a swamp",
+    "Light up everything around it",
+    "Build the witch lift and kill chamber",
+    "Build the moving floors in the hut",
+    "AFK on top with a Looting sword"
+   ],
+   "prereqs": [
+    {
+     "ref": "farm:201",
+     "rating": 4,
+     "why": "about 2,000 iron for blocks and hoppers"
+    }
+   ],
+   "raw": {},
+   "rank": 28,
+   "core": false,
+   "pic": false,
+   "verdict": "worth",
+   "why": "The best redstone farm, and every witch drops potion items too."
   }
  }
 }

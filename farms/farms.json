@@ -3,7 +3,10 @@
   "source": "ianxofour YouTube channel https://www.youtube.com/@ianxofour (Java Edition only)",
   "researched": "2026-11-24",
   "method": "materials read from each video's on-screen list (frames at the Materials chapter), cross-checked with Litematica schematic counts where he published one; rates and requirements from title, description and transcript",
-  "count": 69
+  "count": 84,
+  "game_version": "Java Edition 26.4.1",
+  "game_version_source": "https://www.minecraft.net/article/minecraft-java-edition-26-4-1 and https://minecraft.wiki/w/Java_Edition_26.4.1 (released 2026-12-17)",
+  "verdicts": "In plan.json: verdict (worth, late, skip), why, warn, better. Checked 2026-12-31 on video pages and the wiki; nothing was built in game."
  },
  "farms": [
   {
@@ -1197,13 +1200,15 @@
     "Close the iron door and bridge gate; farm only starts when you crouch into the player station (25:21).",
     "Multiplayer: other overworld players more than 128 blocks from the bridge make mobs despawn; chunk loaders don't help (26:16).",
     "If storage fills up the filter breaks; empty all hoppers and droppers to fix (desc 4:10).",
-    "If you have the Instant Shulker Farm, a bug can make it act like a mob switch; see that video's description (desc 13:32)."
+    "If you have the Instant Shulker Farm, a bug can make it act like a mob switch; see that video's description (desc 13:32).",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "description (descs.json)",
     "video 0:25-0:45 frames (frames/3/c*.jpg, hotbar.jpg)",
     "auto-subs subs/3.en.vtt",
-    "litematic zip dl/3/"
+    "litematic zip dl/3/",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1"
    ],
    "confidence": "high for listed items (match litematic); medium overall because the on-screen list omits the 1,122 nether bricks the litematic needs"
   },
@@ -3226,13 +3231,15 @@
     "Cover both sides of the kill portal with glass if you fly nearby so ghasts can't see out and fireball the composters (desc 4:00).",
     "Ignite the spawn portals before placing spawning platforms; slab the portal tops to spawnproof.",
     "Chunk alignment simplifies the build but is not required (desc 6:36).",
-    "More items in the hopper clock make flint and steel last longer, limited by ghast cramming in the elevator (desc 11:36)."
+    "More items in the hopper clock make flint and steel last longer, limited by ghast cramming in the elevator (desc 11:36).",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "https://www.youtube.com/watch?v=FMAKZUyGFX4 description",
     "video 0:35-1:24 frames (1080p crops)",
     "auto-subtitles S/subs/10.en.vtt",
-    "litematics in S/dl/10 via litecount.py"
+    "litematics in S/dl/10 via litecount.py",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1"
    ],
    "confidence": "high: on-screen list clear, obsidian count matches description, redstone parts match litematic; a few icons inferred (iron/flint, slab type, grey block)"
   },
@@ -3468,8 +3475,8 @@
    "outputs": [
     {
      "item": "bartering drops (mixed)",
-     "rate_per_hour": 800000,
-     "conditions": "256 piglins; barters a shulker box of gold ingots in ~42 s; limited by gold input (avg ~5.6 drops per gold ingot)",
+     "rate_per_hour": 18000,
+     "conditions": "with the gold of the simple gold farm (360 gold blocks/h x 9 ingots x about 5.6 drops, worked out). With the max gold farm: about 48,000. The 800,000/h in the title is the speed while gold lasts: 256 piglins use a shulker box of ingots in ~42 s, about 148,000 ingots an hour",
      "source": "title; video 0:41-0:51, 4:45"
     },
     {
@@ -3781,9 +3788,23 @@
     "https://www.youtube.com/watch?v=ojydo0MYJr0 description",
     "video 1:00-1:18 frames (1080p crops)",
     "auto-subtitles S/subs/12.en.vtt",
-    "litematic in S/dl/12 via litecount.py"
+    "litematic in S/dl/12 via litecount.py",
+    "checked 2026-12-31, hourly rate: https://www.youtube.com/watch?v=ojydo0MYJr0 https://minecraft.wiki/w/Bartering https://www.youtube.com/watch?v=uBpMwXVn6iY"
    ],
-   "confidence": "high for counts; medium for 3 small icons (comparator/repeater, barrel); per-item drop rates not given by him"
+   "confidence": "high for counts; medium for 3 small icons (comparator/repeater, barrel); per-item drop rates not given by him",
+   "corrections": [
+    {
+     "fact": "hourly rate",
+     "was": "800,000 items/h",
+     "now": "18,000 items/h fed by the simple gold farm; 800,000 is burst speed",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://www.youtube.com/watch?v=ojydo0MYJr0",
+      "https://minecraft.wiki/w/Bartering",
+      "https://www.youtube.com/watch?v=uBpMwXVn6iY"
+     ]
+    }
+   ]
   },
   {
    "n": 13,
@@ -4488,33 +4509,27 @@
      "source": "title; description; video 1:09"
     },
     {
-     "item": "drops total",
-     "rate_per_hour": 90000,
-     "conditions": "Looting III, pre-1.18",
-     "source": "title; description"
-    },
-    {
      "item": "prismarine_shard",
-     "rate_per_hour": 50000,
-     "conditions": "Looting III, pre-1.18 (41k in 1.18+)",
+     "rate_per_hour": 41000,
+     "conditions": "1.18+, Looting III (50,000 before 1.18)",
      "source": "description"
     },
     {
      "item": "prismarine_crystals",
-     "rate_per_hour": 20000,
-     "conditions": "Looting III, pre-1.18 (16.5k in 1.18+)",
+     "rate_per_hour": 16500,
+     "conditions": "1.18+, Looting III (20,000 before 1.18)",
      "source": "description"
     },
     {
      "item": "cod",
-     "rate_per_hour": 20000,
-     "conditions": "Looting III, pre-1.18 (16.5k in 1.18+); raw cod in offhand doubles as free food",
+     "rate_per_hour": 16500,
+     "conditions": "1.18+, Looting III (20,000 before 1.18); raw cod in offhand doubles as free food",
      "source": "description; video 6:12"
     },
     {
      "item": "drops total",
      "rate_per_hour": 74000,
-     "conditions": "1.18+, Looting III",
+     "conditions": "1.18+, Looting III (90,000 before 1.18)",
      "source": "description"
     },
     {
@@ -4833,14 +4848,29 @@
     "Put leaves over the double chest to stop phantoms (desc 16:26).",
     "Lay some soul sand, then go to the kill chamber so the mob cap fills with guardians and you can finish in peace (desc 17:14).",
     "Remove the lily pads from the scaffolding when done; works on a 'back' corner of the monument too.",
-    "Only absorbs 180k XP/h however much you upgrade; upgrades are for drops."
+    "Only absorbs 180k XP/h however much you upgrade; upgrades are for drops.",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "https://www.youtube.com/watch?v=dfwsIpmOwd4 description",
     "video 0:45-1:00 frames (1080p crops)",
-    "auto-subtitles S/subs/14.en.vtt"
+    "auto-subtitles S/subs/14.en.vtt",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1",
+    "checked 2026-12-31, drops per hour: https://www.youtube.com/watch?v=dfwsIpmOwd4"
    ],
-   "confidence": "high for counts (clear frames + his own correction); medium for a few unlabelled icons (grey block, wall, rail, comparator)"
+   "confidence": "high for counts (clear frames + his own correction); medium for a few unlabelled icons (grey block, wall, rail, comparator)",
+   "corrections": [
+    {
+     "fact": "drops per hour",
+     "was": "90,000",
+     "now": "74,000 since 1.18; the 180,000 XP stands",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://www.youtube.com/watch?v=dfwsIpmOwd4"
+     ],
+     "official": true
+    }
+   ]
   },
   {
    "n": 15,
@@ -5233,9 +5263,22 @@
     "description",
     "transcript S/subs/15.en.vtt",
     "video 0:45-1:05 frames (S/frames/15/z*, y*, n*)",
-    "litematics S/dl/15/"
+    "litematics S/dl/15/",
+    "checked 2026-12-31, best design: https://www.youtube.com/watch?v=pQfJChwRpXs https://villager.gg/maps/easy-shulker-shell-farm"
    ],
-   "confidence": "high for on-screen counts (tooltips + zoomed digits) and litematic; medium for 3 grey-block/slab identities (smooth stone inferred from litematic) and the 11 wooden item (trapdoor?)"
+   "confidence": "high for on-screen counts (tooltips + zoomed digits) and litematic; medium for 3 grey-block/slab identities (smooth stone inferred from litematic) and the 11 wooden item (trapdoor?)",
+   "corrections": [
+    {
+     "fact": "best design",
+     "was": "this one, 236 shells/h",
+     "now": "EndingCredits, 950 shells/h",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://www.youtube.com/watch?v=pQfJChwRpXs",
+      "https://villager.gg/maps/easy-shulker-shell-farm"
+     ]
+    }
+   ]
   },
   {
    "n": 16,
@@ -5773,12 +5816,14 @@
     "12 repeaters screen the golem's eyes so normal skeletons can't see it (no friendly fire with blazes).",
     "Overworld bridge: lower portal (3 wide inside) receives mobs; higher portal 1 block up; 3 slabs step; 3 cobwebs align mobs (bridge can be shortened to ~7 blocks).",
     "Multiple nearby fortresses can mess up bounding boxes.",
-    "Attack about once per second for sweep; use inventory as filter (skulls + coal/bones)."
+    "Attack about once per second for sweep; use inventory as filter (skulls + coal/bones).",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "description",
     "transcript S/subs/17.en.vtt",
-    "video 0:24-0:52 frames (S/frames/17/a*, b*, bsheet.jpg)"
+    "video 0:24-0:52 frames (S/frames/17/a*, b*, bsheet.jpg)",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1"
    ],
    "confidence": "high - full chest+inventory list with hover tooltips on almost every slot; medium on wall type and on turtle egg/cobweb digits (partly hidden, matched to transcript)"
   },
@@ -5999,15 +6044,30 @@
     "Portals sit on top of the ground (mobs must jump in); 7-layer snow channels stop non-slimes pathfinding in.",
     "4 hoppers handle 36k drops/hr only if split into separate chests; use faster collection for higher rates.",
     "Zombie piglins appearing at the AFK portal are natural portal spawns, harmless.",
-    "Gnembon variant: portals max 23 tall, stack 2; stagger obsidian beams so big slimes can reach a portal; string layer on top platform."
+    "Gnembon variant: portals max 23 tall, stack 2; stagger obsidian beams so big slimes can reach a portal; string layer on top platform.",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "description",
     "transcript S/subs/18.en.vtt",
     "video 5:50-6:30 hotbar frames (S/frames/18/hsheet.jpg)",
-    "world zip S/dl/18/ (contents listed only)"
+    "world zip S/dl/18/ (contents listed only)",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1",
+    "checked 2026-12-31, where it works: https://www.youtube.com/watch?v=Ln-F7y669nk https://minecraft.wiki/w/Tutorial:Slime_farming"
    ],
-   "confidence": "medium - rates and requirements high (title/description); materials low: no on-screen list, only a partial hotbar + spoken counts; world download not parsed"
+   "confidence": "medium - rates and requirements high (title/description); materials low: no on-screen list, only a partial hotbar + spoken counts; world download not parsed",
+   "corrections": [
+    {
+     "fact": "where it works",
+     "was": "swamp or slime chunk only",
+     "now": "Oozing potions (1.21+) need neither",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://www.youtube.com/watch?v=Ln-F7y669nk",
+      "https://minecraft.wiki/w/Tutorial:Slime_farming"
+     ]
+    }
+   ]
   },
   {
    "n": 19,
@@ -6017,7 +6077,7 @@
    "date": "2021-05-14",
    "edition": "Java",
    "versions": "1.13+* (reported working 1.13-1.15, tested 1.16+)",
-   "version_notes": "1.21+: replace the overworld bridge floor with magma blocks so chickens die before crossing (prevents jockeys glitching out of the kill chamber), or netherrack fire on the bridge with a roof against rain. Paper/Spigot servers often disable entities in playerless dimensions -> have a friend AFK within 128 blocks of the overworld bridge or turn the bridge into the kill chamber. Mob griefing must be ON (zombie piglins must want to trample the turtle egg).",
+   "version_notes": "1.21+: replace the overworld bridge floor with magma blocks so chickens die before crossing (prevents jockeys glitching out of the kill chamber), or netherrack fire on the bridge with a roof against rain. Paper/Spigot servers often disable entities in playerless dimensions -> have a friend AFK within 128 blocks of the overworld bridge or turn the bridge into the kill chamber. Mob griefing must be ON (zombie piglins must want to trample the turtle egg). 1.21.11+: spears, see WATCH OUT.",
    "category": "farm",
    "farm_type": "gold / XP (zombified piglin)",
    "outputs": [
@@ -6214,20 +6274,37 @@
     }
    ],
    "gotchas": [
+    "Since 1.21.11 zombified piglins can carry golden spears, which reach farther than a sword and can hit you in the kill chamber. Rays Works shows a fix: https://youtu.be/d3QtLPa72nU",
     "Do NOT go through the spawning-area portal at 6:00; it must stay unlinked. If linked, go to overworld via entrance/exit portal and back first so piglins despawn.",
     "Overworld bridge portal at Y=191 or higher (not ~190); fix by raising entrance/exit portal 5 blocks.",
     "Turtle egg on a solid block, shielded by a trapdoor, 2 air above, reachable only via the portal.",
     "2x2 holes with open trapdoors in each corner let regular piglins drop and despawn.",
     "Overworld bridge: lower portal (3 wide) has a wall behind it; 10 blocks between portals; 3 slabs before the higher portal.",
     "To return to the spawning area, repair the portal you destroyed near the overworld bridge, then destroy it again when leaving.",
-    "Use lava bucket to destroy swords in the chamber if lag."
+    "Use lava bucket to destroy swords in the chamber if lag.",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "description",
     "transcript S/subs/19.en.vtt",
-    "video 0:35-0:58 frames (S/frames/19/a*, asheet.jpg)"
+    "video 0:35-0:58 frames (S/frames/19/a*, asheet.jpg)",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1",
+    "checked 2026-12-31, spears: https://minecraft.wiki/w/Java_Edition_1.21.11 https://www.youtube.com/watch?v=d3QtLPa72nU"
    ],
-   "confidence": "high - he states the on-screen list is complete; every slot read with a tooltip"
+   "confidence": "high - he states the on-screen list is complete; every slot read with a tooltip",
+   "corrections": [
+    {
+     "fact": "spears",
+     "was": "no warning",
+     "now": "zombified piglins can hold longer-reach spears since 1.21.11",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://minecraft.wiki/w/Java_Edition_1.21.11",
+      "https://www.youtube.com/watch?v=d3QtLPa72nU"
+     ],
+     "official": true
+    }
+   ]
   },
   {
    "n": 20,
@@ -6370,9 +6447,24 @@
    "sources": [
     "description",
     "transcript S/subs/20.en.vtt",
-    "video 1:30-1:41 frames (S/frames/20/z1.jpg, sheet.jpg)"
+    "video 1:30-1:41 frames (S/frames/20/z1.jpg, sheet.jpg)",
+    "checked 2026-12-31, works in: https://www.youtube.com/watch?v=viRZUhC2_zE https://www.youtube.com/watch?v=ntYVH8cUMuU https://minecraft.wiki/w/Raid https://minecraft.wiki/w/Ominous_Bottle"
    ],
-   "confidence": "high - on-screen counts match the spoken list exactly"
+   "confidence": "high - on-screen counts match the spoken list exactly",
+   "corrections": [
+    {
+     "fact": "works in",
+     "was": "1.16-1.20, no warning shown",
+     "now": "stops at 1.20",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://www.youtube.com/watch?v=viRZUhC2_zE",
+      "https://www.youtube.com/watch?v=ntYVH8cUMuU",
+      "https://minecraft.wiki/w/Raid",
+      "https://minecraft.wiki/w/Ominous_Bottle"
+     ]
+    }
+   ]
   },
   {
    "n": 21,
@@ -6853,9 +6945,24 @@
     "description",
     "video 0:34 frames (S/frames/22/f02-f07, zoom1.png)",
     "litematic via litecount.py",
-    "auto-subtitles S/subs/22.en.vtt"
+    "auto-subtitles S/subs/22.en.vtt",
+    "checked 2026-12-31, works in: https://www.youtube.com/watch?v=hVHFIfZAL54 https://www.youtube.com/watch?v=ntYVH8cUMuU https://minecraft.wiki/w/Raid https://minecraft.wiki/w/Ominous_Bottle"
    ],
-   "confidence": "high: clear on-screen list, cross-checked with litematic (all redstone/utility parts match) and narration (153 sand)."
+   "confidence": "high: clear on-screen list, cross-checked with litematic (all redstone/utility parts match) and narration (153 sand).",
+   "corrections": [
+    {
+     "fact": "works in",
+     "was": "1.16-1.20, no warning shown",
+     "now": "stops at 1.20",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://www.youtube.com/watch?v=hVHFIfZAL54",
+      "https://www.youtube.com/watch?v=ntYVH8cUMuU",
+      "https://minecraft.wiki/w/Raid",
+      "https://minecraft.wiki/w/Ominous_Bottle"
+     ]
+    }
+   ]
   },
   {
    "n": 23,
@@ -7245,14 +7352,30 @@
     "Mobs surviving the fall can stop hopper minecarts briefly; turtle egg on a fence post lures zombies away.",
     "Optimum clock delay is probably 14 repeaters; 13 kept for simplicity.",
     "Powered rails are 9 blocks from the trapdoor.",
-    "Collection catches 92-93% of drops."
+    "Collection catches 92-93% of drops.",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "description",
     "video 1:08-1:21 frames (S/frames/23)",
-    "auto-subtitles S/subs/23.en.vtt"
+    "auto-subtitles S/subs/23.en.vtt",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1",
+    "checked 2026-12-31, works in: https://www.youtube.com/watch?v=TmqLXovhDOQ https://minecraft.wiki/w/Scaffolding"
    ],
-   "confidence": "high for counts (clear, repeated frames, match narration: 28 scaffolding, 13 repeaters, 4 powered rails + levers); medium for exact block types of grey stone/slab icons."
+   "confidence": "high for counts (clear, repeated frames, match narration: 28 scaffolding, 13 repeaters, 4 powered rails + levers); medium for exact block types of grey stone/slab icons.",
+   "corrections": [
+    {
+     "fact": "works in",
+     "was": "1.19.3 change not shown up front",
+     "now": "fails as shown since 1.19.3; works with top slabs",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://www.youtube.com/watch?v=TmqLXovhDOQ",
+      "https://minecraft.wiki/w/Scaffolding"
+     ],
+     "official": true
+    }
+   ]
   },
   {
    "n": 24,
@@ -7262,7 +7385,7 @@
    "date": "2021-01-17",
    "edition": "Java",
    "versions": "recorded in 1.16, works in 1.17 (description)",
-   "version_notes": "Starting in 1.20.2 zombies can reach villagers in stalls (description note 1:42). Works less well in Bedrock (villagers keep bed claims). 1.17+: a lightning rod about a chunk away protects villagers from lightning (else roof them).",
+   "version_notes": "Starting in 1.20.2 zombies can reach villagers in stalls (description note 1:42). Works less well in Bedrock (villagers keep bed claims). 1.17+: a lightning rod about a chunk away protects villagers from lightning (else roof them). Since 26.1 librarians no longer sell name tags; the wandering trader sells them for 1 emerald (wiki). The hall itself is not confirmed on 26.x.",
    "category": "farm add-on",
    "farm_type": "villager breeder + trading hall",
    "outputs": [
@@ -7282,12 +7405,6 @@
      "item": "enchanted_book",
      "rate_per_hour": null,
      "conditions": "librarians; about 25 librarians for all useful enchantments (Soul Speed excepted)",
-     "source": "description"
-    },
-    {
-     "item": "name_tag",
-     "rate_per_hour": null,
-     "conditions": "librarian final tier",
      "source": "description"
     },
     {
@@ -7526,9 +7643,22 @@
    "sources": [
     "description",
     "auto-subtitles S/subs/24.en.vtt",
-    "contact sheet of whole video (S/frames/24/sheet.png)"
+    "contact sheet of whole video (S/frames/24/sheet.png)",
+    "checked 2026-12-31, name tags: https://minecraft.wiki/w/Trading"
    ],
-   "confidence": "medium: no materials list exists in the video; per-stall and example counts come from narration; most quantities scale with how many villagers you want."
+   "confidence": "medium: no materials list exists in the video; per-stall and example counts come from narration; most quantities scale with how many villagers you want.",
+   "corrections": [
+    {
+     "fact": "name tags",
+     "was": "librarian's last tier",
+     "now": "gone since 26.1; the wandering trader sells them",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://minecraft.wiki/w/Trading"
+     ],
+     "official": true
+    }
+   ]
   },
   {
    "n": 25,
@@ -7906,12 +8036,14 @@
     "Place torches on the near side of the ice, not between blocks; some distant ice may not melt (fine).",
     "Game may lag a few minutes as over a million water blocks spread.",
     "To lay ice without a flying machine: bridge dirt across and replace with ice + torches on the way back.",
-    "Press F3+B to see drowned and trident hitboxes."
+    "Press F3+B to see drowned and trident hitboxes.",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "description",
     "video 1:55 frames (S/frames/26)",
-    "auto-subtitles S/subs/26.en.vtt"
+    "auto-subtitles S/subs/26.en.vtt",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1"
    ],
    "confidence": "high for materials (clear 1080p list matching narration); drop rates as he stated, no per-hour figure given."
   },
@@ -10240,10 +10372,12 @@
    "gotchas": [
     "Light must be 0 inside.",
     "Mobs spawn 24+ blocks from you.",
-    "Unlit caves nearby steal spawns."
+    "Unlit caves nearby steal spawns.",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
-    "minecraft.wiki: https://minecraft.wiki/w/Tutorial:Mob_farm"
+    "minecraft.wiki: https://minecraft.wiki/w/Tutorial:Mob_farm",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1"
    ],
    "confidence": "medium: standard community design; rates are estimates",
    "pic": "pics/basic-dark-room.jpg"
@@ -13206,14 +13340,16 @@
     "Carpet in the middle of each platform stops spiders (which clog the farm) but also stops string.",
     "Carpets on the hoppers stop XP orbs getting stuck; or campfires on the floor for an automatic kill.",
     "Do not build on a mushroom island; build over ocean for best rates.",
-    "Torches on the roof so mobs do not spawn on top."
+    "Torches on the roof so mobs do not spawn on top.",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "description",
     "video 0:27-1:24 chest frames (work/208/m05.jpg, m11.jpg)",
     "auto-subtitles work/208/2DozEq2bXXA.en.vtt",
     "rejected as a duplicate of n23 (same ianxofour mechanism: central observer+dispenser water tower, slab platforms, scaffolding, soul campfires): Shulkercraft 'Minecraft 1.21+ Easy All MOB Farm - 7000 items/h' https://www.youtube.com/watch?v=WHPhrNxn5zE",
-    "other 1.21 mob farms seen, not chosen: LaZ1en Farms https://www.youtube.com/watch?v=yyo7BN2r17Y (redstone box, 1500 items/h, no narration of materials), BlazedMC https://www.youtube.com/watch?v=NY1qwYbUIcM"
+    "other 1.21 mob farms seen, not chosen: LaZ1en Farms https://www.youtube.com/watch?v=yyo7BN2r17Y (redstone box, 1500 items/h, no narration of materials), BlazedMC https://www.youtube.com/watch?v=NY1qwYbUIcM",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1"
    ],
    "confidence": "high for materials (clear chest list matches narration); low for output (no rates stated anywhere); 1.21 working is from the title, description only confirms 1.20.4.",
    "dup_notes": "Compared with n23 (ianxofour scaffolding tower: dispensers spray water off platforms, broken 1.19.3+ unless slabs) and n128 (basic dark room: water streams push mobs on the platform floor). This design uses neither: mobs walk off 3x3 platforms through open trapdoors (pathfinding trick), layers stack, and a water funnel at the bottom carries them to the drop. The popular Shulkercraft 1.21 'All Mob Farm' was rejected because it is the n23 design with slabs.",
@@ -13440,7 +13576,8 @@
     "Fill the platform with slabs leaving a 2-block gap between each; buttons spawn-proof spots that should not spawn.",
     "Hit each snow golem once during the build (on-screen step); keep them fenced in the centre.",
     "Cover the roof and trapdoors with blocks and put torches on top so nothing spawns there.",
-    "Over 1 hour of AFK you take damage: build the beacon with Regeneration and Strength."
+    "Over 1 hour of AFK you take damage: build the beacon with Regeneration and Strength.",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "description",
@@ -13448,7 +13585,8 @@
     "video contact sheets every 8 s (work/209/s01.jpg, s02.jpg); no narration (no subtitles)",
     "original design: MushoDen 'Best Creeper Farm With Snow Golems - Without Cats & Redstone [Version 2.0]' https://www.youtube.com/watch?v=6n2e5G7kM0w (4300+/h with 4 layers) and v1 https://www.youtube.com/watch?v=ueU2jFMlRn8",
     "same design: Shulkercraft 'Minecraft Creeper Farm - No Cats, No Redstone - 1700+ Gunpowder Per Hour!' https://www.youtube.com/watch?v=yOrWzLpWqeQ (v1 copy, 3.8M views); BlazedMC 'SIMPLE CREEPER Farm Minecraft Java 1.21+!' https://www.youtube.com/watch?v=KnrQlLVICY4 (snow golem platform)",
-    "different mechanism, not chosen: wattles 'MINECRAFT 1.21 CREEPER FARM' https://www.youtube.com/watch?v=aYp3C_0Qqdo (trapdoor platforms; overlaps slot 208's creeper-only option)"
+    "different mechanism, not chosen: wattles 'MINECRAFT 1.21 CREEPER FARM' https://www.youtube.com/watch?v=aYp3C_0Qqdo (trapdoor platforms; overlaps slot 208's creeper-only option)",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1"
    ],
    "confidence": "high for materials (clear text list) and rates (stated on screen from a 1-hour test); medium on exact block ids for generic 'building block'/'trapdoor'.",
    "dup_notes": "Compared with n23 and n128 (general mob farms) and slot 208 (wattles trapdoor mob farm, which has a creeper-only option). This is a creeper-only design using snow golems in the centre as the lure and a trapdoor roof low enough that only creepers spawn; no cats, no redstone. Shulkercraft's earlier 1700/h video and BlazedMC's are copies of the same MushoDen design, so one record.",
@@ -13843,7 +13981,7 @@
     {
      "item": "ender_pearl",
      "rate_per_hour": 4000,
-     "conditions": "as stated, single player, one-hit kills (Looting level not stated)",
+     "conditions": "as stated, single player, one-hit kills (Looting level not stated). May be lower since 1.21.9 gave the End skylight (reported on another End farm; not settled for this one)",
      "source": "description + video 0:00 title card"
     },
     {
@@ -14173,7 +14311,8 @@
     "Bring the name tag already named; name the endermite and trap it in a minecart on a rail inside a dirt shaft (video 5:30-7:00 frames).",
     "Intro shows a 'DO NOT DO THIS' wrong layer layout at about 0:24; follow the layer spacing exactly.",
     "1.21.9+: skylight in the End reduced spawn rates on End platform farms (bigbooty17's note); not verified for this design.",
-    "Transcript could not be downloaded (YouTube HTTP 429), so spoken rates, AFK distance and build notes are not captured."
+    "Transcript could not be downloaded (YouTube HTTP 429), so spoken rates, AFK distance and build notes are not captured.",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "description (materials, versions 1.16-26.3+, 4000 pearls/h, 0-30 in 1 min, credit to iJevin)",
@@ -14182,7 +14321,8 @@
     "original design: iJevin, Hermitcraft 7 Ep. 50 https://www.youtube.com/watch?v=gkuyOoGaC8Y (2020-08-23)",
     "same design: Shulkercraft https://www.youtube.com/watch?v=nh8voJScSbw ('Design by @iJevin', 14M views)",
     "same design (older versions): moretingz https://www.youtube.com/watch?v=6s5GpWuguAM , https://www.youtube.com/watch?v=L1boIbsYMME , https://www.youtube.com/watch?v=cMop6v68_QM",
-    "1.21.9 skylight note: bigbooty17 https://www.youtube.com/watch?v=jn8C8uY3fHM description"
+    "1.21.9 skylight note: bigbooty17 https://www.youtube.com/watch?v=jn8C8uY3fHM description",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1"
    ],
    "confidence": "high for materials (on-screen chest = description, all counts clear); medium for rates (creator's own claim, no transcript); low-medium for post-1.21.9 rates.",
    "dup_notes": "No existing enderman farm in the list (n1-27, n101-142 checked; n15 shulker and n25 dragon trap are End builds but different mobs). Several different enderman mechanisms exist; I kept one: the endermite-lure + one-hit drop design by iJevin (2020), which most popular tutorials copy (Shulkercraft nh8voJScSbw, moretingz x4). Not chosen: ilmango/Methodzz 2017 endermite + sweeping edge farm (KW6qYDjdNac, older, needs Sweeping Edge III), DashPum4 no-endermite cramming farm (zgFMPbPcOQ0, uses player line of sight), bigbooty17 no-endermite farm (jn8C8uY3fHM), ilmango sculk enderman farm (16HfBV68Fc8). These are alternatives, not extra records.",
@@ -14204,13 +14344,13 @@
   {
    "n": 212,
    "id": "melon-pumpkin-auto",
-   "title": "Java & Bedrock Automatic Pumpkin/Melon Farm in Minecraft 26.3+ (Tutorial)",
+   "title": "Java & Bedrock Automatic Pumpkin/Melon Farm in Minecraft 26.4 (Tutorial)",
    "creator": "Triloms",
    "url": "https://www.youtube.com/watch?v=MqNOlEB-pZg",
    "date": "2024-12-18",
    "edition": "Java & Bedrock",
-   "versions": "1.21+ (description: works on Java 26.3+ and prior versions)",
-   "version_notes": "Description says Java 26.3 and earlier; Triloms website says Java & Bedrock 1.21+. The video shows a separate Bedrock step for placing the pistons ('a bit trickier in Bedrock edition', about 3:00). This is Triloms' improved remake of his 2023 video https://www.youtube.com/watch?v=epSlUaPdEWY (1.3M views, design credited there to NaMiature). Observer-on-stem harvesting has worked since 19w11a / 1.14 (ilmango).",
+   "versions": "1.21+ (description: works on Java 26.4 and prior versions)",
+   "version_notes": "Description says Java 26.4 and earlier, not tested on Bedrock; Triloms website says Java & Bedrock 1.21+. The video shows a separate Bedrock step for placing the pistons ('a bit trickier in Bedrock edition', about 3:00). This is Triloms' improved remake of his 2023 video https://www.youtube.com/watch?v=epSlUaPdEWY (1.3M views, design credited there to NaMiature). Observer-on-stem harvesting has worked since 19w11a / 1.14 (ilmango).",
    "category": "farm",
    "farm_type": "melon / pumpkin",
    "outputs": [
@@ -14473,7 +14613,8 @@
     "earlier version, same design: Triloms https://www.youtube.com/watch?v=epSlUaPdEWY (2023, credits NaMiature; materials frame at 0:10)",
     "same mechanism family (observer on stem + piston): ilmango https://www.youtube.com/watch?v=z3Y_cljLdj8 (1.14, the original efficient observer-per-stem farm)",
     "same mechanism, Taffy https://www.youtube.com/watch?v=Z7tYdOu6mLg (credits another original)",
-    "not chosen, different mechanism (clock-driven slime-block piston sweeper, 6500 slices/h, needs 18 slime blocks + 66 packed ice + 9 obsidian): Shulkercraft https://www.youtube.com/watch?v=vetJOwcNOnw, designed by Fluffy Socks"
+    "not chosen, different mechanism (clock-driven slime-block piston sweeper, 6500 slices/h, needs 18 slime blocks + 66 packed ice + 9 obsidian): Shulkercraft https://www.youtube.com/watch?v=vetJOwcNOnw, designed by Fluffy Socks",
+    "checked 2026-12-31, works in: https://www.youtube.com/watch?v=MqNOlEB-pZg"
    ],
    "confidence": "high for materials (clear materials screen, cross-checked with the creator's website); medium for rates (website only, not shown measured in video).",
    "dup_notes": "Compared with n105 'Pumpkin farm (rows)' and n106 'Melon farm (rows)', manual rows you break by hand. This one harvests itself (observers trigger pistons when fruit grows) and collects with a hopper minecart into a chest, so it is AFK. No ianxofour record (n1-27) farms melons or pumpkins.",
@@ -14489,17 +14630,29 @@
    ],
    "pic": "pics/farm-212.jpg",
    "core_candidate": false,
-   "core_why": "Melons/pumpkins mostly for farmer trades; not core."
+   "core_why": "Melons/pumpkins mostly for farmer trades; not core.",
+   "corrections": [
+    {
+     "fact": "works in",
+     "was": "up to 26.3",
+     "now": "up to 26.4, says its maker",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://www.youtube.com/watch?v=MqNOlEB-pZg"
+     ],
+     "official": true
+    }
+   ]
   },
   {
    "n": 213,
    "id": "raid-whole-wave-121",
-   "title": "Three types of raid farms (Java 1.21.2 - 26.3)",
+   "title": "Three types of raid farms (Java 1.21.2 - 26.4.1)",
    "creator": "Mag Plum",
    "url": "https://www.youtube.com/watch?v=ntYVH8cUMuU",
    "date": "2025-01-25",
    "edition": "Java",
-   "versions": "1.21.2 - 26.3 (description 'Tested on')",
+   "versions": "1.21.2 - 26.4.1 (description 'Tested on')",
    "version_notes": "Built for the 1.21.2+ raid rules (video 14:47): raid mob spawn attempts now happen in a cylinder of radius 104 and height 192 (97 below to 95 above the raid centre) instead of radius 64 with infinite height, and the no-delay wave spawn needs the spawn point to depend on the remaining cooldown. That is why the old ocean stacking farms (n13, n20, n22) stop working, and why this farm can be built at high altitude in any biome (or underground). Raids are started by drinking an ominous bottle (Bad Omen -> Raid Omen, 30 s wait). Record covers the 'whole wave' type (the video also shows 'instant mini' and 'wave by wave' types, and the schematic zip has 1D and self-sustaining variants).",
    "category": "farm",
    "farm_type": "raid",
@@ -14812,7 +14965,8 @@
     "designer's litematic zip (counted)",
     "Shulkercraft '4 Raid Farms WORTH Building in Minecraft 1.21.2+' https://www.youtube.com/watch?v=XpcFrscYFzU (tested rates; recommends this Mag Plum farm for early game)",
     "mechanics reference: Scorpio https://youtu.be/COxEcP-wKj0 (not watched)",
-    "different designs seen and not used: BasicRedstone easiest raid farm https://www.youtube.com/watch?v=p-b1EmbZ7QE (~1,700 items/h, copied by Voltrox https://www.youtube.com/watch?v=0-wLpMFS5Aw); Tankcat self-sustaining farm via Shulkercraft https://www.youtube.com/watch?v=9ILNpAJhnns (22,000 items/h, 3 h build); 'Advanced' farm https://youtu.be/9umfBPmBlfc; Rays Works auto raid farm https://www.youtube.com/watch?v=Oq47modgU6s; GOOZWACK https://www.youtube.com/watch?v=ySYFguIf3AM; TheySix https://www.youtube.com/watch?v=pfVYmMo1dk4; wattles https://www.youtube.com/watch?v=z2LF60N9f0o (2023 design, claims 1.21 but pre-1.21.2)"
+    "different designs seen and not used: BasicRedstone easiest raid farm https://www.youtube.com/watch?v=p-b1EmbZ7QE (~1,700 items/h, copied by Voltrox https://www.youtube.com/watch?v=0-wLpMFS5Aw); Tankcat self-sustaining farm via Shulkercraft https://www.youtube.com/watch?v=9ILNpAJhnns (22,000 items/h, 3 h build); 'Advanced' farm https://youtu.be/9umfBPmBlfc; Rays Works auto raid farm https://www.youtube.com/watch?v=Oq47modgU6s; GOOZWACK https://www.youtube.com/watch?v=ySYFguIf3AM; TheySix https://www.youtube.com/watch?v=pfVYmMo1dk4; wattles https://www.youtube.com/watch?v=z2LF60N9f0o (2023 design, claims 1.21 but pre-1.21.2)",
+    "checked 2026-12-31, works in: https://www.youtube.com/watch?v=ntYVH8cUMuU"
    ],
    "confidence": "high for materials (graphic list matches the designer's own litematic item for item) and medium-high for rates (designer's description; Shulkercraft's independent test is higher, with Looting III). Stage/milestone reasoned.",
    "dup_notes": "Compared with n13 (ianxofour stacking raid farm, 1.16-1.20), n20 (raid captain bank add-on) and n22 (instant AFK raid farm, 1.16-1.20): all three are ocean designs built on the pre-1.21.2 spawn rules (radius 64, infinite height) and are marked as NOT working in 1.21. This one uses the 1.21.2+ spawn cylinder (radius 104, 97 below the centre), a calibrated-sculk-sensor push platform, a Nether-portal ravager disposal and ominous bottles to start raids, so it is a different mechanism. Also different from trick:bad-omen-raid (a manual raid at a village) and trick:hero-of-village. Chosen over the bigger Tankcat farm (3 h build) because Shulkercraft calls it the simple, reliable early-game pick and it has a full material list and schematic.",
@@ -14828,7 +14982,19 @@
    ],
    "pic": "pics/farm-213.jpg",
    "replaces_core": "farm:22",
-   "core_why": "Works in 1.21.2+; n22 raid farm stops at 1.20."
+   "core_why": "Works in 1.21.2+; n22 raid farm stops at 1.20.",
+   "corrections": [
+    {
+     "fact": "works in",
+     "was": "1.21.2 - 26.3",
+     "now": "1.21.2 - 26.4.1, tested by its maker",
+     "checked": "2026-12-31",
+     "sources": [
+      "https://www.youtube.com/watch?v=ntYVH8cUMuU"
+     ],
+     "official": true
+    }
+   ]
   },
   {
    "n": 214,
@@ -15273,14 +15439,16 @@
     "On Hard, use the Regeneration beacon or you can die while AFK (Rays Works note on pigman farms).",
     "1.21.11+: zombified piglins can spawn with spears and hit from further; see C5's links / Rays Works fix.",
     "Sword: Shulkercraft uses Smite V; C5's description first says Smite for 1.21+, then 'use Sharpness... genuinely my mistake'.",
-    "Autoclicker gives lower rates than Carpet's perfect timing (amount not stated)."
+    "Autoclicker gives lower rates than Carpet's perfect timing (amount not stated).",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
    ],
    "sources": [
     "https://www.youtube.com/watch?v=Q0gT-36ooRY description + frames (materials list 1:00, rate card ~24:40, captions throughout); auto-subs are music only",
     "litematic of the same build (Shulkercraft) counted with litecount.py",
     "original design: C5 'The True Opp to Pigmen(1.13+) 970 Gold Blocks/hr Gold Farm without Minecart/Boat spam' https://www.youtube.com/watch?v=W1nWsUNC04U (2024-03-07; transcript read)",
     "same design: Shulkercraft 'Gold Farms WORTH Building in Minecraft 1.21.10' https://www.youtube.com/watch?v=C_knSIffqy8 (2025-11-02, 'Llama Gold Farm' segment, 970 gold blocks/h)",
-    "different designs considered: gnembon turtle-egg farm https://www.youtube.com/watch?v=DLe5-THpQ6I (670 blocks/h, 90k items/h; most-copied: Shulkercraft https://www.youtube.com/watch?v=rLBPBT8e4tI, Sbeev https://www.youtube.com/watch?v=pN3My8Ef_Co, Theatrrap 26.2+ https://www.youtube.com/watch?v=WjNT9IoGj1E); DashPum4 boat-looting farm https://www.youtube.com/watch?v=9eTntqakk48 (1,650/h, built by Shulkercraft https://www.youtube.com/watch?v=XRZly5E3X9w); Zardor portal and ghast farms (1,050 and 6,100 blocks/h, per Shulkercraft 1.21.10 video); Nico is LOST optimised farm https://www.youtube.com/watch?v=nTSFuNXbjqo"
+    "different designs considered: gnembon turtle-egg farm https://www.youtube.com/watch?v=DLe5-THpQ6I (670 blocks/h, 90k items/h; most-copied: Shulkercraft https://www.youtube.com/watch?v=rLBPBT8e4tI, Sbeev https://www.youtube.com/watch?v=pN3My8Ef_Co, Theatrrap 26.2+ https://www.youtube.com/watch?v=WjNT9IoGj1E); DashPum4 boat-looting farm https://www.youtube.com/watch?v=9eTntqakk48 (1,650/h, built by Shulkercraft https://www.youtube.com/watch?v=XRZly5E3X9w); Zardor portal and ghast farms (1,050 and 6,100 blocks/h, per Shulkercraft 1.21.10 video); Nico is LOST optimised farm https://www.youtube.com/watch?v=nTSFuNXbjqo",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1"
    ],
    "confidence": "high for materials (printed list, matched against the chest view and an independent litematic count) and rate (on-screen 1-hour Carpet measurement, agrees with the designer's 970/h). Medium on 1.21.2+/1.21.11+ status: C5 points to a community post that wasn't read, though Shulkercraft still rates it in 1.21.10.",
    "dup_notes": "Compared with n19 (ianxofour, turtle egg in dug nether-wastes rooms, portals to an overworld bridge, about 360 gold blocks/h, about 50k items/h, swing by hand). Both use the turtle-egg lure, but this one adds llama-spit aggro (a llama spitting at a wild wolf hits alarm pigmen, so the whole platform sprints to the kill chute) on 16 magma platforms on top of the Nether roof: about 961 gold blocks/h (130k items/h, 2.7x n19), XP 0-191 in an hour, and AFK with an autoclicker. Chosen over gnembon's more-copied turtle-egg farm (670/h, 1.9x n19) because it is clearly higher-rate and has a printed materials list plus a litematic. Zardor's portal/ghast farms (higher rates) skipped: huge obsidian, ghast trapping, poor usability.",
@@ -15296,6 +15464,320 @@
    ],
    "pic": "pics/farm-214.jpg",
    "core_why": "The 'max gold' farm: about 2.7x n19 and AFK; build after n19 supplies the rail gold."
+  },
+  {
+   "n": 215,
+   "id": "witch-hut-farm",
+   "title": "Easy Witch Farm",
+   "creator": "FrunoCraft",
+   "url": "https://www.youtube.com/watch?v=PuWl434ov-8",
+   "date": "2024-07-01",
+   "edition": "Java",
+   "versions": "1.21 - 26.x (title)",
+   "version_notes": "Since 1.21 every witch drops redstone, which is what makes this worth it: his first test of the same farm in a 1.21 snapshot gave 7,400 redstone/h, against under 600 in 1.20.4. Not for Bedrock. May not work on Paper/Spigot servers.",
+   "category": "farm",
+   "farm_type": "witch",
+   "outputs": [
+    {
+     "item": "redstone",
+     "rate_per_hour": 8000,
+     "conditions": "one witch hut, measured over 50 hours in vanilla 1.21, looting sword",
+     "source": "description"
+    },
+    {
+     "item": "stick",
+     "rate_per_hour": 1500,
+     "conditions": "about",
+     "source": "description"
+    },
+    {
+     "item": "gunpowder",
+     "rate_per_hour": 750,
+     "conditions": "about",
+     "source": "description"
+    },
+    {
+     "item": "glowstone_dust",
+     "rate_per_hour": 750,
+     "conditions": "about",
+     "source": "description"
+    },
+    {
+     "item": "glass_bottle",
+     "rate_per_hour": 750,
+     "conditions": "about",
+     "source": "description"
+    },
+    {
+     "item": "sugar",
+     "rate_per_hour": 750,
+     "conditions": "about",
+     "source": "description"
+    },
+    {
+     "item": "spider_eye",
+     "rate_per_hour": 750,
+     "conditions": "about",
+     "source": "description"
+    }
+   ],
+   "xp": "yes, not stated",
+   "materials_onscreen": {
+    "timestamp": null,
+    "items": [
+     {
+      "item": "glass",
+      "count": 836
+     },
+     {
+      "item": "dark_prismarine",
+      "count": 688
+     },
+     {
+      "item": "tinted_glass",
+      "count": 500
+     },
+     {
+      "item": "dark_oak_trapdoor",
+      "count": 191
+     },
+     {
+      "item": "iron_block",
+      "count": 188
+     },
+     {
+      "item": "smooth_stone",
+      "count": 162
+     },
+     {
+      "item": "redstone",
+      "count": 98
+     },
+     {
+      "item": "soul_sand",
+      "count": 82
+     },
+     {
+      "item": "dark_prismarine_slab",
+      "count": 76
+     },
+     {
+      "item": "pearlescent_froglight",
+      "count": 72
+     },
+     {
+      "item": "hopper",
+      "count": 70
+     },
+     {
+      "item": "observer",
+      "count": 66
+     },
+     {
+      "item": "powered_rail",
+      "count": 59
+     },
+     {
+      "item": "piston",
+      "count": 54
+     },
+     {
+      "item": "dirt",
+      "count": 42
+     },
+     {
+      "item": "scaffolding",
+      "count": 33
+     },
+     {
+      "item": "comparator",
+      "count": 28
+     },
+     {
+      "item": "stone",
+      "count": 18
+     },
+     {
+      "item": "repeater",
+      "count": 17
+     },
+     {
+      "item": "diorite",
+      "count": 17
+     },
+     {
+      "item": "water_bucket",
+      "count": 16
+     },
+     {
+      "item": "dropper",
+      "count": 15
+     },
+     {
+      "item": "obsidian",
+      "count": 12
+     },
+     {
+      "item": "chest",
+      "count": 11
+     },
+     {
+      "item": "sticky_piston",
+      "count": 10
+     },
+     {
+      "item": "note_block",
+      "count": 10
+     },
+     {
+      "item": "vine",
+      "count": 9
+     },
+     {
+      "item": "string",
+      "count": 9
+     },
+     {
+      "item": "oxidized_copper_bulb",
+      "count": 8
+     },
+     {
+      "item": "dispenser",
+      "count": 8
+     },
+     {
+      "item": "composter",
+      "count": 8
+     },
+     {
+      "item": "redstone_block",
+      "count": 8
+     },
+     {
+      "item": "shulker_box",
+      "count": 7
+     },
+     {
+      "item": "gold_block",
+      "count": 6
+     },
+     {
+      "item": "lever",
+      "count": 5
+     },
+     {
+      "item": "dark_oak_sign",
+      "count": 3
+     },
+     {
+      "item": "tripwire_hook",
+      "count": 2
+     },
+     {
+      "item": "redstone_torch",
+      "count": 2
+     },
+     {
+      "item": "crafter",
+      "count": 2
+     },
+     {
+      "item": "packed_ice",
+      "count": 2
+     },
+     {
+      "item": "beacon",
+      "count": 2
+     },
+     {
+      "item": "white_carpet",
+      "count": 1
+     },
+     {
+      "item": "turtle_egg",
+      "count": 1
+     },
+     {
+      "item": "cobweb",
+      "count": 1
+     },
+     {
+      "item": "clay",
+      "count": 1
+     },
+     {
+      "item": "cauldron",
+      "count": 1
+     },
+     {
+      "item": "activator_rail",
+      "count": 1
+     }
+    ],
+    "notes": "The maker's own material list file for the tutorial version, without the storage system. Decorative blocks can be swapped: tinted glass and froglights for any solid block, if the light stays right."
+   },
+   "materials_litematic": null,
+   "materials_variants": [],
+   "requires": {
+    "dimension": "overworld",
+    "location": "one witch hut in a swamp",
+    "mobs": [],
+    "stage": "mid",
+    "tools": [
+     "Looting sword"
+    ],
+    "hard_materials": [
+     {
+      "item": "hopper",
+      "count": 70,
+      "farm_that_helps": "iron farm"
+     },
+     {
+      "item": "iron_block",
+      "count": 188,
+      "farm_that_helps": "iron farm"
+     }
+    ]
+   },
+   "afk_spot": "above the farm; minecarts bring the witches up to you",
+   "build_time": "about 2 hours, plus gathering materials and storage",
+   "chapters": [],
+   "downloads": [
+    {
+     "kind": "world download",
+     "url": "https://www.mediafire.com/file/ujysvog931jhsm5/Frunos_Witch_Farm_Tutorial.zip/file"
+    },
+    {
+     "kind": "litematic",
+     "url": "https://www.mediafire.com/file/ivbfneyi50joxtv/Frunos_Witch_Farm_%2528Tutorial_version%2529.litematic/file"
+    }
+   ],
+   "gotchas": [
+    "Light everything around the farm to level 8 or higher. One darker block lets slimes in, and they jam the minecarts.",
+    "Turn off any mob switch while it runs.",
+    "The video does not show the storage system.",
+    "Watch the first 6 minutes before using the litematic (his note).",
+    "Play 26.4.1, not 26.4. In 26.4 hostile mobs stopped spawning in chunks made in older versions (bug MC-313913)."
+   ],
+   "sources": [
+    "description: https://www.youtube.com/watch?v=PuWl434ov-8",
+    "his earlier video of the same farm, 7,400 redstone/h: https://www.youtube.com/watch?v=65oJJZdhf28",
+    "material list file linked in the description",
+    "witches always drop redstone since 1.21: https://minecraft.wiki/w/Tutorial:Witch_farming",
+    "26.4.1 fix: https://minecraft.wiki/w/Java_Edition_26.4.1"
+   ],
+   "confidence": "high for materials (maker's file) and rate (50-hour test, close to his earlier test); the video itself was not watched, nothing built in game.",
+   "dup_notes": "No other witch farm on the site.",
+   "icon": "redstone",
+   "stage": "mid",
+   "short": "Witch hut farm: redstone, glowstone, gunpowder.",
+   "steps": [
+    "Find a witch hut in a swamp",
+    "Light up everything around it",
+    "Build the witch lift and kill chamber",
+    "Build the moving floors in the hut",
+    "AFK on top with a Looting sword"
+   ]
   }
  ]
 }

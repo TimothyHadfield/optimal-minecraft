@@ -10,7 +10,7 @@
     { "milestone": null, "text": "Plant sugar cane by water", "icons": ["sugar_cane"], "ref": "farm:107", "have": [{ "icon": "book", "count": "20/h" }] },
     { "milestone": null, "text": "Reroll librarians: Mending, Silk Touch, Efficiency, Looting", "icons": ["enchanted_book"], "ref": "trick:librarian-reroll", "have": [{ "icon": "enchanted_book", "count": "Mending" }] },
     { "milestone": null, "text": "Level the smiths to master: buy diamond gear, never mine it", "icons": ["diamond_pickaxe", "diamond_sword", "diamond_chestplate"], "have": [{ "icon": "diamond_pickaxe" }, { "icon": "diamond_sword" }, { "icon": "diamond_chestplate", "count": "full set" }] },
-    { "milestone": null, "text": "Build the villager crop farm: carrots, plus wheat for the cows", "icons": ["carrot", "wheat"], "ref": "farm:203", "have": [{ "icon": "carrot", "count": "700/h" }, { "icon": "wheat" }] },
+    { "milestone": null, "text": "Build the villager crop farm: carrots, plus wheat for the cows", "icons": ["carrot", "wheat"], "ref": "farm:203", "have": [{ "icon": "carrot", "count": "454/h" }, { "icon": "wheat" }] },
 
     { "milestone": "deep-mining", "text": "Turn lava pools into obsidian, mine it with the bought pick", "icons": ["lava_bucket", "obsidian"], "have": [{ "icon": "obsidian", "count": "~150" }] },
     { "milestone": "deep-mining", "text": "Light a Nether portal, grab quartz", "icons": ["obsidian", "quartz"], "have": [{ "icon": "quartz", "count": "30+" }] },

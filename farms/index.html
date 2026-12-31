@@ -38,6 +38,13 @@
     .stages button.on[data-s="early"], .st-early { background: #7cc242; }
     .stages button.on[data-s="mid"], .st-mid { background: #f0a830; }
     .stages button.on[data-s="late"], .st-late { background: #c0392b; }
+    .stages button.on[data-v="worth"], .v-worth { background: #ffd54a; }
+    .stages button.on[data-v="late"], .v-late { background: #c8b89a; }
+    .stages button.on[data-v="skip"], .v-skip { background: #6a5a48; }
+    .stages button.on[data-v="skip"], .chip-st.v-skip { color: #f4ead5; }
+    .card .chip-st.vd { top: auto; bottom: 24px; } /* just above the name row */
+    .verdict { margin-top: 6px; }
+    .warn { margin-top: 6px; padding: 3px 6px; background: #1f1813; border: 2px solid #c0392b; font-size: 14px; }
     .chip-st { display: inline-block; padding: 0 5px; color: #0a0805; font-size: 12px; line-height: 18px; text-transform: uppercase; }
     .main { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 900px) {
@@ -93,6 +100,7 @@
     <div class="tools">
       <input class="search" id="q" placeholder="Search" autocomplete="off">
       <div class="stages" id="stages"><button data-s="all" class="on">All</button><button data-s="early">Early</button><button data-s="mid">Mid</button><button data-s="late">Late</button></div>
+      <div class="stages" id="verdicts"><button data-v="worth">Worth it</button><button data-v="late">Build late</button><button data-v="skip">Skip</button></div>
     </div>
     <div class="main">
       <div class="grid" id="grid"><div class="muted">Loading…</div></div>
@@ -118,7 +126,8 @@ const chip = (item, count, extra) => `<span class="it" title="${esc(niceName(ite
 
 // ---- data ----
 let FARMS = [], TRICKS = [], TRADES = null, PLAN = {}, MILESTONES = [];
-let MODE = 'farms', STAGE = 'all', SEL = null, MORE = false, FROM_CHART = false;
+const VERDICTS = { worth: 'Worth it', late: 'Build late', skip: 'Skip' }; // plan.json verdict, with why / warn / better
+let MODE = 'farms', STAGE = 'all', VERDICT = null, SEL = null, MORE = false, FROM_CHART = false;
 const key = e => e.n != null ? 'farm:' + e.n : 'trick:' + e.id;
 const plan = e => PLAN[key(e)] || {};
 function stageOf(e) {
@@ -130,19 +139,30 @@ function stageOf(e) {
 }
 const nameOf = e => e.n != null ? (e.n > 100 ? e.title : e.title.replace(/^Minecraft Elegance:\s*/i, '').replace(/\s*(\(|,| - |\bJava\b).*$/, '')) : e.name;
 const iconOf = e => plan(e).icon || e.icon || (e.outputs || []).map(o => o.item).find(x => itemId(x)) || ((e.materials || [])[0] || {}).item || '';
-const picOf = e => plan(e).pic || e.pic || (e.n != null ? `pics/farm-${e.n}.jpg` : `pics/trick-${e.id}.jpg`);
+const picOf = e => plan(e).pic === false ? '' : plan(e).pic || e.pic || (e.n != null ? `pics/farm-${e.n}.jpg` : `pics/trick-${e.id}.jpg`);
 const shortOf = e => plan(e).short || e.short || e.what || '';
 const byKey = k => k.startsWith('farm:') ? FARMS.find(f => 'farm:' + f.n === k) : TRICKS.find(t => 'trick:' + t.id === k);
 
 function entries() { return MODE === 'farms' ? FARMS : MODE === 'tricks' ? TRICKS : []; }
 function matches(e, q) { return !q || JSON.stringify(e).toLowerCase().replace(/_/g, ' ').includes(q); }
 
+const verdictChip = (e, cls = '') => { const v = plan(e).verdict; return VERDICTS[v] ? `<span class="chip-st v-${v} ${cls}">${VERDICTS[v]}</span>` : ''; };
+// verdict + reason, a warning if the game broke the farm, and the design to look at instead
+function verdictHtml(e) {
+  const p = plan(e), b = p.better;
+  let h = p.verdict ? `<div class="verdict">${verdictChip(e)} ${esc(p.why)}</div>` : '';
+  if (p.warn) h += `<div class="warn">${esc(p.warn)}</div>`;
+  if (!b) return h;
+  const t = b.ref && byKey(b.ref), w = `<span class="w">${esc(t ? nameOf(t) : b.name)}<br><span class="why">${esc(b.note)}</span></span>`;
+  return h + `<h3>${esc(b.label.toUpperCase())}</h3>` + (t ? `<button class="pre" data-go="${esc(b.ref)}">${icon(iconOf(t), 'l')}${w}</button>`
+    : `<a class="pre" href="${esc(b.url)}" target="_blank" rel="noopener">${icon(iconOf(e), 'l')}${w}<span class="muted">Video ↗</span></a>`);
+}
 function card(e) {
   const st = stageOf(e);
   return `<button class="card ${SEL === key(e) ? 'on' : ''}" data-k="${esc(key(e))}">
-    <img class="pic" src="${esc(picOf(e))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+    ${picOf(e) ? `<img class="pic" src="${esc(picOf(e))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="pic"></span>'}
     <span class="big">${icon(iconOf(e), 'l')}</span>
-    <span class="chip-st st-${st}">${st}</span>
+    <span class="chip-st st-${st}">${st}</span>${verdictChip(e, 'vd')}
     <span class="nm"><span>${esc(nameOf(e))}</span></span></button>`;
 }
 
@@ -151,9 +171,9 @@ function dots(r) { r = Math.max(1, Math.min(5, +r || 1)); return `<span class="d
 function detail(e) {
   const p = plan(e), st = stageOf(e), isFarm = e.n != null;
   let h = `${WIDE() ? '' : '<button id="back">◀ BACK</button>'}
-  <img class="hero" src="${esc(picOf(e))}" alt="" onerror="this.style.display='none'">
+  ${picOf(e) ? `<img class="hero" src="${esc(picOf(e))}" alt="" onerror="this.style.display='none'">` : ''}
   <div class="ttl">${icon(iconOf(e), 'xl')}<h2>${esc(nameOf(e))}</h2><span class="chip-st st-${st}">${st}</span></div>
-  <div class="one">${esc(shortOf(e))}</div>`;
+  <div class="one">${esc(shortOf(e))}</div>${verdictHtml(e)}`;
   if (isFarm) {
     const outs = (e.outputs || []).filter(o => itemId(o.item));
     if (outs.length) h += `<h3>MAKES</h3><div class="chips">${outs.map(o => chip(o.item, o.rate_per_hour != null ? num(o.rate_per_hour) + '/h' : '')).join('')}</div>`;
@@ -227,6 +247,7 @@ function tradeDetail(p, q) {
 function render() {
   const q = $('q').value.trim().toLowerCase().replace(/_/g, ' ');
   $('stages').style.display = MODE === 'trades' ? 'none' : '';
+  $('verdicts').style.display = MODE === 'farms' ? '' : 'none';
   const own = MODE === 'chart' || MODE === 'route'; // chart and route have their own fixed lists: no search or stage filter
   document.querySelector('.tools').style.display = own ? 'none' : '';
   $('chart').hidden = MODE !== 'chart';
@@ -242,7 +263,7 @@ function render() {
     $('detail').innerHTML = cur ? tradeDetail(cur, q) : '';
     return;
   }
-  const list = entries().filter(e => (STAGE === 'all' || stageOf(e) === STAGE) && matches(e, q));
+  const list = entries().filter(e => (STAGE === 'all' || stageOf(e) === STAGE) && (MODE !== 'farms' || !VERDICT || plan(e).verdict === VERDICT) && matches(e, q));
   const order = { early: 0, mid: 1, late: 2 };
   // farms: by importance (plan rank, 1 first; no rank = last, A-Z). Tricks: by stage, then A-Z.
   const rk = e => plan(e).rank != null ? +plan(e).rank : Infinity;
@@ -260,7 +281,7 @@ function openEntry(k, from = 'chart') {
   if (!byKey(k)) return;
   setTab(k.startsWith('farm:') ? 'farms' : 'tricks');
   STAGE = 'all'; document.querySelectorAll('#stages button').forEach(x => x.classList.toggle('on', x.dataset.s === 'all'));
-  $('q').value = ''; SEL = k; MORE = false; backStack.length = 0; FROM_CHART = from;
+  setVerdict(null); $('q').value = ''; SEL = k; MORE = false; backStack.length = 0; FROM_CHART = from;
   render();
   const c = document.querySelector('#grid .card.on'); if (c) c.scrollIntoView({ block: 'nearest' });
   if (!WIDE()) openDetail(true);
@@ -275,6 +296,12 @@ $('tabs').addEventListener('click', e => {
 $('stages').addEventListener('click', e => {
   const b = e.target.closest('button[data-s]'); if (!b) return;
   STAGE = b.dataset.s; document.querySelectorAll('#stages button').forEach(x => x.classList.toggle('on', x === b)); render();
+});
+// verdict filter: tap one to show only those, tap it again to show all
+function setVerdict(v) { VERDICT = v; document.querySelectorAll('#verdicts button').forEach(x => x.classList.toggle('on', x.dataset.v === v)); }
+$('verdicts').addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]'); if (!b) return;
+  setVerdict(VERDICT === b.dataset.v ? null : b.dataset.v); render();
 });
 $('grid').addEventListener('click', e => {
   const c = e.target.closest('[data-k]'); if (!c) return;
@@ -295,7 +322,7 @@ $('detail').addEventListener('click', e => {
     const m = g.dataset.go.startsWith('farm:') ? 'farms' : 'tricks';
     if (m !== MODE) { MODE = m; document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.m === m)); }
     STAGE = 'all'; document.querySelectorAll('#stages button').forEach(x => x.classList.toggle('on', x.dataset.s === 'all'));
-    SEL = key(t); MORE = false; render(); $('detail').scrollTop = 0;
+    setVerdict(null); SEL = key(t); MORE = false; render(); $('detail').scrollTop = 0;
   }
 });
 $('q').addEventListener('input', render);

@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "Java Edition 26.3",
-  "version_detail": "26.3 released September 15, 2026 (first snapshot June 23, 2026). Next version 26.4 is in snapshots (26.4 Snapshot 10 as of the wiki on 2026-11-24).",
+  "version_detail": "Trade tables read for 26.3 (released September 15, 2026). The current version is 26.4.1 (December 17, 2026; 26.4 was December 8). Known trade change in 26.4: the wandering trader can also sell ice crystals and icicles (not added to the tables yet). The tables were not re-read for 26.4.",
   "version_source": "https://minecraft.wiki/w/Template:Version (java = 26.3) and https://minecraft.wiki/w/Java_Edition_version_history",
   "researched": "2026-11-24",
   "sources": [
@@ -10,7 +10,8 @@
    "https://minecraft.wiki/w/Villager_Trade_Rebalance?action=raw",
    "https://minecraft.wiki/w/Villager?action=raw (gossip, restock, level thresholds)",
    "https://minecraft.wiki/w/Template:Version?action=raw",
-   "https://minecraft.wiki/w/Java_Edition_version_history?action=raw"
+   "https://minecraft.wiki/w/Java_Edition_version_history?action=raw",
+   "https://minecraft.wiki/w/Java_Edition_26.4"
   ],
   "rebalance": "Default in 26.3 (since Java 1.21.5): rebalanced cartographer (biome-specific village maps, jungle/swamp explorer maps, paper/glass pane 12 uses) and rebalanced wandering trader (buy trades, 2+2+5 offers, cheaper prices). Still experimental (Villager Trade Rebalance data pack): biome-specific librarian enchanted books and biome-specific armorers. Butcher, cleric, farmer, fisherman, fletcher, leatherworker, mason, shepherd, toolsmith and weaponsmith are unchanged by the rebalance.",
   "format_notes": "Counts: \"count\" is a fixed amount, or the minimum when \"count_max\" is present (a random price picked when the trade unlocks). \"chance_java\" is the wiki's Java chance that a given trade is one of the level's picks (values over 100% are the expected number of offers from a multi-trade group). Item \"<color>_x\" means one separate trade per dye color. Prices shown are base prices before demand/reputation/Hero of the Village. Java Edition only. Nitwits and unemployed villagers (and babies) have no trades.",
